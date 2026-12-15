@@ -1,0 +1,3250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FNE Search · Portal 2026</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:linear-gradient(135deg,#eef4fc 0%,#e0ecfa 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;animation:bgPulse 12s ease-in-out infinite alternate}
+@keyframes bgPulse{0%{background:linear-gradient(135deg,#eef4fc 0%,#e0ecfa 100%)}100%{background:linear-gradient(135deg,#e6f0fd 0%,#d4e6f7 100%)}}
+.app-container{max-width:1340px;width:100%;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:40px;box-shadow:0 30px 60px -20px rgba(0,40,80,.35),0 0 0 1px rgba(255,255,255,.6);overflow:hidden}
+/* LOGIN */
+.login-view{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 32px;background:radial-gradient(circle at 30% 30%,#fff,#f2f9ff)}
+.login-card{width:100%;max-width:440px;background:#fff;border-radius:32px;padding:48px 40px;box-shadow:0 25px 50px -12px rgba(0,60,120,.15);animation:cardFloat 6s ease-in-out infinite}
+@keyframes cardFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.login-header{text-align:center;margin-bottom:40px}
+.login-header .icon{font-size:3.2rem;color:#0a66c2;background:linear-gradient(135deg,#e7f0fd,#d4e4fc);width:88px;height:88px;display:flex;align-items:center;justify-content:center;border-radius:28px;margin:0 auto 20px;box-shadow:0 8px 24px rgba(10,102,194,.2);animation:iconPop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes iconPop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.login-header h1{font-size:2.2rem;font-weight:700;color:#0b1c2e;letter-spacing:-.03em}
+.login-header p{color:#5e6f8d;font-size:.95rem;margin-top:8px}
+.input-group{margin-bottom:24px}
+.input-group label{display:block;font-size:.85rem;font-weight:600;color:#2a3b5a;margin-bottom:8px}
+.input-wrapper{position:relative;display:flex;align-items:center}
+.input-wrapper i{position:absolute;left:18px;color:#8a9bb5;font-size:1rem;transition:color .2s}
+.input-wrapper input{width:100%;padding:16px 18px 16px 52px;border:2px solid #e2ecf5;border-radius:20px;font-size:1rem;background:#fbfdff;transition:all .25s;outline:none}
+.input-wrapper input:focus{border-color:#0a66c2;box-shadow:0 0 0 5px rgba(10,102,194,.1);background:#fff}
+.input-wrapper:focus-within i{color:#0a66c2}
+.login-btn{width:100%;padding:18px;background:linear-gradient(135deg,#0a66c2,#0d4f9e);border:none;border-radius:20px;color:#fff;font-weight:600;font-size:1rem;cursor:pointer;transition:all .25s;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 24px -6px rgba(10,102,194,.4)}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(10,102,194,.5)}
+.error-msg{color:#d93025;font-size:.85rem;margin-top:16px;text-align:center;min-height:24px;font-weight:500}
+.copyright{text-align:center;margin-top:32px;font-size:.75rem;color:#8a9bb5}
+/* DASHBOARD */
+.dashboard-view{display:none;flex-direction:column;min-height:700px;background:#f7faff;animation:fadeSlideUp .5s cubic-bezier(.25,.46,.45,.94)}
+@keyframes fadeSlideUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+.dashboard-header{display:flex;align-items:center;justify-content:space-between;padding:20px 32px;background:#fff;border-bottom:1px solid #e2eaf3}
+.logo-area{display:flex;align-items:center;gap:14px}
+.logo-icon{background:linear-gradient(135deg,#0a66c2,#0d4f9e);color:#fff;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:16px;font-size:1.3rem;box-shadow:0 6px 18px rgba(10,102,194,.3)}
+.logo-area h2{font-size:1.4rem;font-weight:700;color:#0b1c2e}
+.user-badge{display:flex;align-items:center;gap:16px;background:#f2f6fd;padding:8px 16px 8px 22px;border-radius:50px}
+.user-badge i{color:#0a66c2;font-size:1.1rem}
+.user-badge span{font-weight:600;color:#0b1c2e;font-size:.95rem}
+.logout-btn{background:none;border:none;color:#8a9bb5;font-size:1.2rem;cursor:pointer;padding:8px 12px;border-radius:40px;transition:all .2s;display:flex;align-items:center}
+.logout-btn:hover{background:#e2eaf3;color:#b3261e}
+.dashboard-main{flex:1;padding:32px;display:flex;flex-direction:column;gap:28px;max-width:1200px;margin:0 auto;width:100%}
+.search-card{background:#fff;border-radius:32px;padding:32px 36px;box-shadow:0 12px 32px -8px rgba(0,40,80,.08);border:1px solid #e9eef3}
+.search-card h3{font-size:1.15rem;font-weight:700;color:#1f3a5f;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.search-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.search-row .input-wrapper{flex:1;min-width:260px}
+.search-row .input-wrapper input{padding-left:52px;background:#f7faff;border:2px solid #dbe2eb;font-size:1.15rem;border-radius:20px}
+.search-row .input-wrapper input:focus{background:#fff;border-color:#0a66c2;box-shadow:0 0 0 5px rgba(10,102,194,.08)}
+.search-btn{background:linear-gradient(135deg,#0a66c2,#0d4f9e);border:none;color:#fff;padding:16px 40px;border-radius:20px;font-weight:600;font-size:1rem;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .25s;min-width:160px;justify-content:center;box-shadow:0 8px 24px -6px rgba(10,102,194,.35)}
+.search-btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px -8px rgba(10,102,194,.5)}
+/* SUGGESTIONS */
+.suggestions-container{position:relative;width:100%}
+.suggestions-dropdown{position:absolute;top:calc(100% + 8px);left:0;right:0;background:#fff;border-radius:20px;box-shadow:0 20px 40px -12px rgba(0,30,60,.25);max-height:340px;overflow-y:auto;z-index:100;display:none;padding:8px 0;animation:dropdownFade .2s ease}
+@keyframes dropdownFade{0%{opacity:0;transform:translateY(-8px)}100%{opacity:1;transform:translateY(0)}}
+.suggestions-dropdown.active{display:block}
+.suggestion-item{padding:14px 24px;cursor:pointer;display:flex;align-items:center;gap:16px;transition:background .15s;border-left:4px solid transparent}
+.suggestion-item:hover,.suggestion-item.selected{background:#f2f8ff;border-left-color:#0a66c2}
+.suggestion-item .sug-eid{font-weight:700;color:#0a66c2;font-size:.9rem;min-width:130px}
+.suggestion-item .sug-building{color:#1f3a5f;font-weight:500;font-size:.95rem;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suggestion-item .sug-community{color:#6b7f9e;font-size:.8rem;background:#eef3fc;padding:4px 12px;border-radius:30px;white-space:nowrap}
+.suggestion-empty{padding:20px 24px;text-align:center;color:#8a9bb5;font-size:.9rem}
+/* RESULT */
+.result-panel{background:#fff;border-radius:32px;padding:36px;border:1px solid #e9eef3;box-shadow:0 12px 32px -8px rgba(0,40,80,.08);min-height:200px;display:flex;align-items:center;justify-content:center;animation:panelIn .4s ease}
+@keyframes panelIn{0%{opacity:.6;transform:scale(.98)}100%{opacity:1;transform:scale(1)}}
+.result-placeholder{color:#8a9bb5;font-size:1rem;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:16px}
+.result-placeholder i{font-size:3rem;color:#cbd6e6;animation:floatIcon 3s ease-in-out infinite}
+@keyframes floatIcon{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.result-success{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;width:100%;animation:successIn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes successIn{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:scale(1)}}
+.result-success .badge{background:linear-gradient(135deg,#e3f2e9,#d0ead9);color:#0b6b3a;font-weight:700;padding:10px 32px;border-radius:40px;font-size:1rem;display:inline-flex;align-items:center;gap:10px;box-shadow:0 4px 12px rgba(11,107,58,.15)}
+.result-success .building-detail{display:flex;flex-direction:column;align-items:center;gap:10px;background:#f7faff;padding:28px 48px;border-radius:28px;width:100%;max-width:680px;border:1px solid #e9eef3}
+.result-success .building-detail .eid-large{font-size:2rem;font-weight:800;color:#0b1c2e;letter-spacing:1px}
+.result-success .building-detail .building-name{font-size:1.5rem;font-weight:600;color:#1f3a5f}
+.result-success .building-detail .community{font-size:1.05rem;color:#4b5e7a;display:flex;align-items:center;gap:8px;background:#eef3fc;padding:8px 24px;border-radius:40px;margin-top:4px}
+.region-badge{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:4px 14px;border-radius:30px;letter-spacing:.3px}
+.region-auh{background:#e7f0fd;color:#0a66c2}
+.region-dxb{background:#fef3e2;color:#b25e00}
+.region-shj{background:#e9f7ef;color:#1e7e34}
+.region-rak{background:#f3e8fd;color:#6b21a8}
+.region-ec{background:#fde8e8;color:#b3261e}
+.result-fail{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;width:100%;animation:failShake .5s ease}
+@keyframes failShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.result-fail .fail-badge{background:linear-gradient(135deg,#ffe8e6,#ffd9d6);color:#b3261e;font-weight:700;padding:10px 32px;border-radius:40px;font-size:1rem;display:inline-flex;align-items:center;gap:10px}
+.result-fail .fail-message{font-size:1.8rem;font-weight:700;color:#0b1c2e}
+.result-fail .fail-sub{color:#5e6f8d;font-size:1rem}
+.dashboard-footer{padding:20px 32px;background:#fff;border-top:1px solid #e2eaf3;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#8a9bb5}
+.dashboard-footer i{margin-right:6px}
+.hidden{display:none!important}
+.result-list{display:flex;flex-direction:column;gap:10px;width:100%;max-width:720px;margin-top:10px}
+.result-list .suggestion-item{cursor:default;border:1px solid #e9eef3;border-radius:16px;padding:14px 20px}
+@media(max-width:640px){.login-card{padding:32px 24px}.dashboard-main{padding:20px}.search-card{padding:24px 20px}.result-panel{padding:24px 20px}.suggestion-item{padding:12px 16px;flex-wrap:wrap;gap:8px}.suggestion-item .sug-eid{min-width:auto}.result-success .building-detail{padding:20px 24px}.result-success .building-detail .eid-large{font-size:1.5rem}.result-success .building-detail .building-name{font-size:1.2rem}.result-fail .fail-message{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="app-container">
+  <!-- LOGIN -->
+  <div id="loginView" class="login-view">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="icon"><i class="fas fa-building-shield"></i></div>
+        <h1>FNE Portal</h1>
+        <p>Sign in to search building records</p>
+      </div>
+      <div class="input-group">
+        <label>Username</label>
+        <div class="input-wrapper">
+          <i class="fas fa-user"></i>
+          <input type="text" id="usernameInput" placeholder="Enter any username" autocomplete="off">
+        </div>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="passwordInput" placeholder="Default: 1234" autocomplete="off">
+        </div>
+      </div>
+      <button id="loginBtn" class="login-btn"><i class="fas fa-arrow-right-to-bracket"></i> Log in</button>
+      <div id="loginError" class="error-msg"></div>
+      <div class="copyright">© 2026 FNE Search · All rights reserved</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashboardView" class="dashboard-view">
+    <div class="dashboard-header">
+      <div class="logo-area">
+        <div class="logo-icon"><i class="fas fa-building-shield"></i></div>
+        <h2>FNE Search</h2>
+      </div>
+      <div class="user-badge">
+        <i class="fas fa-user-circle"></i>
+        <span id="displayUsername"></span>
+        <button id="logoutBtn" class="logout-btn" title="Logout"><i class="fas fa-sign-out-alt"></i></button>
+      </div>
+    </div>
+
+    <div class="dashboard-main">
+      <div class="search-card">
+        <h3><i class="fas fa-magnifying-glass" style="color:#0a66c2;"></i> Search by EID or Building Name</h3>
+        <div class="search-row">
+          <div class="suggestions-container input-wrapper">
+            <i class="fas fa-search" style="position:absolute;left:18px;z-index:2;pointer-events:none;"></i>
+            <input type="text" id="searchInput" placeholder="Type EID (e.g. DX008981000) or building name (e.g. Al Zeina)" autocomplete="off" style="padding-left:52px;">
+            <div id="suggestionsDropdown" class="suggestions-dropdown"></div>
+          </div>
+          <button id="searchBtn" class="search-btn"><i class="fas fa-search"></i> Search</button>
+        </div>
+      </div>
+
+      <div id="resultPanel" class="result-panel">
+        <div class="result-placeholder">
+          <i class="fas fa-file-magnifying-glass"></i>
+          <span>Enter an EID or building name to search</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-footer">
+      <span><i class="fas fa-database"></i> FNE Attack List · Effective Oct 2026</span>
+      <span><i class="fas fa-shield-alt"></i> Secure access</span>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   ▼▼▼ REGION DATA BLOCKS — PASTE EACH REGION'S LINES ▼▼▼
+   Format: EID [TAB] Building Name
+   ============================================================ */
+
+/* ---------- ABU DHABI (AU / AL) ---------- */
+const DATA_ABU_DHABI = `
+AU006624000	al murjan_5053
+AU006618000	Guardian Towers
+AU006856000	Al Zeina Precinct C1
+AU006857000	Al Zeina Precinct D1
+AU006859000	Al Zeina Precinct E1
+AU014987000	Aldar New Residential Building_RBW2_14
+AU014986000	Aldar New Residential Building_RBW2_13
+AU006854000	Al Zeina Precinct A1
+AU006855000	Al Zeina Precinct B1
+AU006860000	Al Zeina Precinct C2
+AU006858000	Al Zeina Precinct F2
+AU016369000	AL DAR - MAYAN 2
+AU002294000	Faris Sari Al Mazrouei
+AU004005000	Building B119
+AU005341000	Adcp-C131 Building
+AU016368000	AL DAR - MAYAN 1
+AU016011000	The Bridges Tower 5
+AU010492000	The View Tower
+AU014454000	Shams Meera
+AU016012000	The Bridges Tower 6
+AU015676000	The Bridges Tower 1
+AU003808000	SAEED AHMED AL RAMASHI
+AU007101000	Rashid Yachit Sabah Al Hai Al Mansouri
+AU006949000	Rashid Salim Mansoori Building
+AU006243000	Rashid Al Mansouri Building
+AU004249000	Maam Residency-C250
+AU003933000	Hamoud Al-Deri Building
+AU003932000	C352 BUILDING
+AU003092000	Building B120
+AU006450000	Al Fardan Exchange
+AU003739000	Al Ahbabi Building Emirates Post
+AU004245000	Aamina Adel Abdel Al Hamid Al Husani Building
+AU007655000	Dewan Al Ittihad Building
+AU004911000	C-135 BUILDING
+AU010343000	Building P1063
+AU005139000	AL AHLIA COOPERATIVE SOCIETY BUILDING
+AU012945000	ADCP P - 2035
+AU006368000	ADCP BUILDING-P638
+AU007418000	Adcp Building-P631
+AU006783000	ADCP BUILDING-P578
+AU005958000	ADCP BUILDING P-450
+AU005209000	ADCP BUILDING P-148
+AU013464000	ADCP BUILDING - P249
+AU005788000	ADCP BUILDING - P214
+AU007932000	C203 Building
+AU002950000	C67 Building
+AU005333000	C70 Building
+AU005144000	C81 Building
+AU004145000	Maam Residency-C251
+AU003064000	FATUMA MUBARAK HARIB AL MANSOORI BUILDING
+AU003098000	Adcp-C130 Building
+AU003794000	BUILDING -188
+AU003875000	Talib Abdullah Building
+AU004695000	Salman Al Mansoori Building
+AU005791000	Adcp Building-P339
+AU007746000	C134 Building
+AU004890000	Rudina Hassan Building
+AU003026000	Salma Al Falahi Building C47
+AU002948000	Salem Hamad Salem Al Ameri
+AU016371000	Al Dar - Mayan 4
+AU015580000	AU015580000
+AU013812000	AU013812000
+AU015554000	AU015554000
+AU015561000	AU015561000
+AU013813000	AU013813000
+AU007279000	AU007279000
+AU013814000	AU013814000
+AU014982000	AU014982000
+AU015551000	AU015551000
+AU015558000	AU015558000
+AU015563000	AU015563000
+AU015540000	AU015540000
+AU015576000	AU015576000
+AU015575000	AU015575000
+AU016284000	AU016284000
+AU016657000	AU016657000
+AU016370000	Al Dar - Mayan 3
+AU005702000	AU005702000
+AU002949000	C30 Building
+AU016372000	AL DAR - MAYAN 5
+AU004887000	AU004887000
+AU006038000	AU006038000
+AU017137000	AU017137000
+AU018119000	AU018119000
+AU002255000	AL SAWARI TOWER A
+AU002253000	AL SAWARI TOWER B
+AU002254000	AL SAWARI TOWER C
+AU002740000	KMA-KHALFAN MATAR AL MARRAR BUILDING
+AU001195000	NASER BUQUBAI AL MANSOORI
+AU001937000	NASSER AHMED KHALIFA AL SUWAIDI BUILDING
+AU001194000	ORJOWAN TOWER
+AU007028000	Al Etihad Tower 2
+AU001709000	Lake View Tower_5072
+AU013849000	Sea Tower_5048
+AU014381000	Shaheen 5 Tower_5088 (Shaheen Building 5)
+AU007035000	Zayed Sports City Phase-1 (Rihan Heights) Common Podium_5097
+AU007038000	Zayed Sports City Phase-1 (Rihan Heights) Tower E
+AU007039001	Zayed Sports City Phase-1 (Rihan Heights) Tower D_5099
+AU006255000	Baynunah Tower 2
+AU005824000	Al Dhabi Tower_347
+AU005461000	THE LANDMARK TOWER
+AU000714000	Badar Tower
+AU001279000	AU001279000
+AU001193000	Hamed Albadi Remah tower
+AU001807000	Al Jazeera Building 5
+AU002157000	Hill Tower
+AU001754000	SILVER TOWER
+AU000546000	Bin Fraih Group (ADCP Bldg-2264)
+AU001074000	AIRPORT BUILDING 611
+AU002251000	Ganadah Tower
+AU002531000	ALWAHA Tower
+AU005034000	GARDEN VIEW TOWER
+AU001170000	Al Hoson Tower
+AU001428000	Al Dhari Building
+AU001429000	Fantastic Building
+AU001430000	Al Dhabha Exchange
+AU001478000	Building 721-Ahmed Saeed Ubaid Al Shamsi
+AU001479000	Building 727
+AU001538000	Mcdonalds Building
+AU001718000	Lafzaeyya Tower
+AU002903000	Mattar Abdullah Building
+AU003357000	Farha Tower
+AU003361000	Barcode Garments Building
+AU003437000	Al Moosa Al Suweidi building ( Saya Trading Est. AUH )
+AU003599000	Al Swaidi Heirs
+AU004099000	Amwaj tower
+AU005243000	Lulu Head Office -Y Tower Block-B
+AU005460000	Dunes Tower
+AU006787000	Hanging Garden Tower
+AU016588000	Nurol Construction Tower (as per EID - Omniya Tower)
+AU001257000	AU001257000
+AU001159000	Nasser Bin Mazker Tower
+AU001072000	GEMACO BUILDING
+AU003663000	Bin Nasser Tower
+AU008944000	Al bustan Tower
+AU004345000	Sama Tower
+AU005236000	Golden Tower A & B
+AU001518000	SHK SAEED BIN TAHNOON BUILDING
+AU000759000	Sh Mohd Bin Sultan Al Qasimi Building
+AU002440000	Sanyo C17 Building
+AU001153000	SALMA TOWER (OBAID MUHAMMAD HAMDAN SALMEIN AL MANSURI BUILDING - C90)
+AU001481000	Salem Muhammad Al Tajer Zahiri
+AU003355000	Police Building
+AU009237000	P636 Building
+AU003664000	Muzaffir Al Amrey
+AU002450000	Mrmanea Qaranal Mansoury
+AU002137000	MOHAMED SAID AL SWADEY BUILDING
+AU000466000	Lulu Express
+AU003672000	Khamis Saeed Al Muhirbi Building
+AU000757000	Khalifa Saeed Almeraikhi Building
+AU000575000	Khalid Bin Ahmed Al Ahmed Building
+AU000840000	Juma Al Majid
+AU001969000	Heirs Hamel Khadim Al Ghaith
+AU002476000	ETIHAD BUILDING
+AU001509000	Emke Stores Building
+AU000739000	DELMA TOWER
+AU001419000	CROWN PRINCE BUILDING
+AU005329000	Bin Moosa Building
+AU002482000	B-67 Building
+AU000806000	Aster Pharmacy Building 16
+AU001843000	Ali Abdullah Hamid Al-Rumaithy
+AU003323000	Al Shahama Marine And Fishing Equipment Building
+AU003668000	Al Sameen Golden Tower Tower Building
+AU000470000	AL SALAM TOWER - SHEIKHA AYESHA BUILDING
+AU003324000	Al Omran Building
+AU007817000	AL KHALIY TOWER - C71
+AU000512000	Ahmed Bin Mahmoud Al Baloushi Building
+AU000755000	ADCP BUILDING
+AU000749000	Ad576 Building
+AU001517000	ABDULLAH NASER AL SUWAIDI BUILDING
+AU003340000	RASHID HAMID KHALFAN ALMANSOORI ADCP P130
+AU006655000	JASMINE TOWER
+AU001064000	HSBC BANK BUILDING
+AU000475000	GOLDEN TOWER
+AU002457000	DANA AL MASOUDI TOWER
+AU000425000	BUILDING C-64
+AU000478000	BUILDING C53
+AU001475000	BUILDING 715
+AU001094000	AL ANDALOS BUILDING
+AU000750000	ADCP BUILDING-53
+AU016604000	ABDULLAH WALI TOWER
+AU009226000	WAVE TOWER_161
+AU000647000	Vision Twin Tower 2 -C133
+AU000646000	Vision Twin Tower 1 -C132
+AU002884000	Three Sails Tower
+AU001740000	THANI MURSHID UNILEVER
+AU001220000	Sons Of Jasem Darwish Building
+AU006133000	Sheikha Salama Tower_7720
+AU001783000	SHABEEB AL DHAHERI BUILDING
+AU001730000	Salma Abdul Rahim Al Qubaisi Bank Saderat Iran
+AU001540000	Rashid Al Khail Building
+AU013150000	POST OFFICE TOWER B
+AU013149000	POST OFFICE TOWER A
+AU001258000	Mrrashed Marjan Al Rumaithi
+AU001731000	Modern Pharmacy Building
+AU001354000	Jumma Almureikhi Building
+AU001010000	HUMAID AL MANSOORI
+AU002885000	Hana Tower
+AU000993000	Hamdan Center Mall_5004
+AU001112000	Habib Bank Ag Zurich Passport Building
+AU000687000	E11-C36 BUILDING
+AU001733000	DAR AL HANDASAH NAZIH TALEB
+AU000987000	Dalma Building Shaikh Fatima Mubarak
+AU001702000	Clock Tower A
+AU002369000	Burj Arab
+AU001732000	BUILDING 211-CONDOR BUILDING CONTRACTING LLC
+AU002381000	Bin Naseer Tower
+AU000686000	BIN ARAR TOWER_466
+AU001045000	Ateeq Muhammad Al Mazroui
+AU002246000	ARYAM TOWER
+AU001725000	Amin Khoory Building
+AU000342000	Aliya Tower
+AU002159000	Al Wathba Tower_437
+AU001254000	Al Saeed Mohamed Yousaf
+AU001760000	Al Qubaisi Building
+AU001620000	Al Neem Tower
+AU002203000	AL MANARA-SHAIKH SAIF BUILDING
+AU001714000	AL KINDI BUILDING - AUH0817
+AU002533000	Al Hilli Tower A _171
+AU002372000	AL FALAHI TOWER
+AU008605000	Al Bustan Residence Tower 2
+AU001662000	Al Ateeq Bin Al Qubaisi Building
+AU002007000	Ahmed Muhamed Rashid Al Suwaidi C123
+AU002743000	Abros Building
+AU001665000	Abdullah Al Kubsi Building
+AU010735000	TAHNOON TOWER
+AU001724000	SAIF BIN DARWAISH BUILDING
+AU002541000	SAEED SALEM HUMAID AL HAMLY W9
+AU001823000	RASHED KHALEF AL OTEIBA BUILDING
+AU001821000	Rakan Interiors Furniture Building
+AU000936000	OMAIR BILMADATH AL MASURI BUILDING
+AU001353000	MOHD. OBEID AL RUMAITHY BUILDING
+AU002546000	MOHD. ABDULLA SHALBOOD AL HAMILY
+AU002567000	MOHAMMED KHALEFAH KEIBAN AL HAMLI BUILDING
+AU002898000	Juma Hasan Juma Al Zahadi Kanaan Building
+AU001798000	DEENA TOWER
+AU001216000	C-11 BUILDING
+AU000984000	AL SYEGH CENTER
+AU006444000	AL NASIR TOWER
+AU002419000	AL KHALIDIYA ROTANA TOWER
+AU002534000	AL HEEL TOWER
+AU002358000	AL FARDAN TOWER
+AU006765000	Al Etihad Tower
+AU001819000	Ahmed Tower
+AU000685000	AHMED KHALIFA KHALAF ALMAZROUEI BUILDING
+AU002562000	ADCP BUILDING B-5231
+AU007591000	Shining Tower_5355
+AU001255000	AU001255000
+AU000995000	AU000995000
+AU000934000	Aldhahak Tower
+AU001693000	GARDEN TOWER- D
+AU001811000	AU001811000
+AU001508000	Hamad Bin Brook Building
+AU012353000	Saeed Salim Al Mansoori Building
+AU001695000	GARDEN TOWER- A
+AU000933000	Bin Sagar Tower
+AU002518000	AU002518000
+AU001713000	AU001713000
+AU002213000	AU002213000
+AU001794000	Lulu Tower B
+AU001365000	Hamid Jaber Building
+AU002760000	AU002760000
+AU000563000	Ahmed Saeed Abbad Alhameli Building
+AU001793000	Lulu Tower A
+AU015840000	Shaikha Atma Sultan Al Dhaheri
+AU002204000	AU002204000
+AU001432000	Building Number 2
+AU005282000	Shaikh Salama Building
+AU001196000	Hamed Albadi  Remah tower
+AU001157000	Thoushka building
+AU001158000	AU001158000
+AU001160000	Al Otaiba tower
+AU001161000	Shakura building
+AU001581002	E1803-C15
+AU001816000	RESIDENTIAL AND COMM BUILDING FOR AWALD NASEER
+AU001207000	Amna Ahmed Al Dhahiri Building
+AU001443000	Ali Al Ketbi Building
+AU002076000	C13 Building
+AU001366000	Muhammad Ali Fazal Al Hamili
+AU004984001	Mohamed Eissa Mohamed Yousif Building
+AU014168000	Adcp Building P122
+AU001883000	C-43 Building
+AU001071000	Ramee Garden Building
+AU001506000	Rashid Al Suaiwdi Building
+AU002779000	Mohd Khalfan Mazair Al Roumaithy Building
+AU002238000	Mohd Sulaiman Building
+AU002250000	Al Areen Tower
+AU002527000	AU002527000
+AU002519000	AU002519000
+AU002249000	AU002249000
+AU002525000	AU002525000
+AU002459000	AU002459000
+AU017181000	Khalifa foundation BLD
+AU002420000	AU002420000
+AU001028000	AU001028000
+AU001093000	AU001093000
+AU000713000	AU000713000
+AU006802000	AU006802000
+AU001728000	AU001728000
+AU004186000	AU004186000
+AU000642000	AU000642000
+AU004334000	AU004334000
+AU000520000	AU000520000
+AU003671000	AU003671000
+AU015104000	AU015104000
+AU003592000	AU003592000
+AU003347000	AU003347000
+AU000991000	AU000991000
+AU001142000	AU001142000
+AU001755000	AU001755000
+AU001739000	AU001739000
+AU001140000	AU001140000
+AU001084000	AU001084000
+AU001699000	AU001699000
+AU000986000	AU000986000
+AU002248000	AU002248000
+AU001721000	AU001721000
+AU001746000	AU001746000
+AU000354000	AU000354000
+AU000639000	AU000639000
+AU001092000	AU001092000
+AU002634000	AU002634000
+AU002680000	AU002680000
+AU004188000	AU004188000
+AU002360000	AU002360000
+AU002370000	AU002370000
+AU000742000	AU000742000
+AU005942000	AU005942000
+AU014808000	AU014808000
+AU006422000	AU006422000
+AU006092000	AU006092000
+AU002679000	AU002679000
+AU003313000	AU003313000
+AU002532000	AU002532000
+AU015391000	AU015391000
+AU013478000	AU013478000
+AU003318000	AU003318000
+AU017271000	AU017271000
+AU008124000	AU008124000
+AU002361000	AU002361000
+AU000485000	AU000485000
+AU007069000	AU007069000
+AU002259000	AU002259000
+AU014382000	AU014382000
+AU001696000	AU001696000
+AU001716000	AU001716000
+AU001751000	AU001751000
+AU005692000	AU005692000
+AU015690000	AU015690000
+AU013367000	AU013367000
+AU001630000	AU001630000
+AU016518000	AU016518000
+AU003416000	AU003416000
+AU001145000	AU001145000
+AU014812000	AL MUHAIRBI
+AU007120000	E402, C60
+AU003670000	AU003670000
+AU002520000	AU002520000
+AU001750000	AU001750000
+AU001757000	Golden Tower
+AU001748000	AU001748000
+AU001712000	AU001712000
+AU017872000	AU017872000
+AU001009000	AU001009000
+AU001011000	AU001011000
+AU001681000	Dhabi Tower
+AU001723000	AU001723000
+AU012151000	AU012151000
+AU011325000	AU011325000
+AU002524000	AU002524000
+AU001402000	AU001402000
+AU001227000	AU001227000
+AU003255000	C5
+AU001717000	AU001717000
+AU001048000	AU001048000
+AU001795000	AU001795000
+AU001796000	AU001796000
+AU001802000	AU001802000
+AU005033001	AU005033001
+AU000988000	AU000988000
+AU005328000	AU005328000
+AU002421000	AU002421000
+AU001707000	AU001707000
+AU002660000	AU002660000
+AU001719000	AU001719000
+AU001648000	AU001648000
+AU002355000	AU002355000
+AU000985000	C22A
+AU001708000	AU001708000
+AU002403000	AU002403000
+AU001710000	AU001710000
+AU015687000	AU015687000
+AU002887000	AU002887000
+AU014806000	PLAZA VIEWS (TOWER-1)
+AU003654000	AU003654000
+AU016398000	C45
+AU001098000	AU001098000
+AU000465000	AU000465000
+AU001156000	AU001156000
+AU000492000	AU000492000
+AU005233000	C9
+AU002211000	AU002211000
+AU003336000	AU003336000
+AU002521000	AU002521000
+AU003417000	AU003417000
+AU003616000	AU003616000
+AU006272000	AU006272000
+AU000516000	AU000516000
+AU001690000	AU001690000
+AU003680000	AU003680000
+AU001663000	AU001663000
+AU001743000	AU001743000
+AU001735000	AU001735000
+AU002223000	AU002223000
+AU000397000	AU000397000
+AU017825000	E401-C41
+AU001189000	AU001189000
+AU014478000	AL ARABIA PRESS & MEDIA RESIDENTIAL BUILDING
+AU003354000	AU003354000
+AU003246000	AU003246000
+AU001234000	AU001234000
+AU004982000	AU004982000
+AU008211000	AU008211000
+AU015823000	AU015823000
+AU016767000	E13-C16
+AU011184000	AU011184000
+AU001815000	AU001815000
+AU000619000	AU000619000
+AU002166000	AU002166000
+AU003626000	AU003626000
+AU002128000	COMMERCIAL BLDG-E11.C42.
+AU001357000	AU001357000
+AU001029000	AU001029000
+AU000710000	AU000710000
+AU001214000	AU001214000
+AU001133000	AU001133000
+AU001132000	AU001132000
+AU002744000	AU002744000
+AU001138000	AU001138000
+AU001381000	AU001381000
+AU001691000	AU001691000
+AU004114000	AU004114000
+AU004187000	C-2
+AU013151000	W4_C5
+AU002742000	AU002742000
+AU002528000	AU002528000
+AU002529000	AU002529000
+AU000246000	AU000246000
+AU002401000	AU002401000
+AU001191000	AU001191000
+AU003372000	C55
+AU004060000	W-8 PT.14 BLOCK-B
+AU002196000	AU002196000
+AU001803000	AU001803000
+AU001805000	AU001805000
+AU001044000	AU001044000
+AU001130000	AU001130000
+AU001477000	Building 719
+AU002741000	AU002741000
+AU001411000	AU001411000
+AU001604000	AU001604000
+AU001591000	AU001591000
+AL005397000	AL005397000
+AL000328000	Emirates Commercial Complex Rooftop-Aan2286
+AL001080000	Shams Building-3
+AL005296000	AL005296000
+AL000175000	OBEID BIN RASHED
+AU007477000	AD One Tower_745
+AU016319000	Al Bateen Tower C1
+`;
+
+/* ---------- DUBAI (DX) ---------- */
+const DATA_DUBAI = `
+DX008429003	Grand Avenue Building Block A
+DX003554000	Al Massa Residence BLDG
+DX003711000	Khamis Juma Bin Hareb Bldg
+DX002234000	Al Rostamani Building (SEAGULL), Al Qusais
+DX015611000	Nasayem Avenue (North Avenue)
+DX015610000	Janayem Avenue
+DX002768000	The Sqaure _4790
+DX002485000	Muraqqabat Commercial Complex_Vertical Cabling(IDF)_4989
+DX010212000	Abraj Mamzar
+DX003717000	Old Obaidulla Building 1
+DX003718000	Old Obaidulla Building 2
+DX003721000	Old Obaidulla Building 4
+DX003723000	Old Obaidulla Building 6
+DX001015000	EK2
+DX002240000	EK1
+DX003077000	Al Wasl Building No- P480
+DX010767000	Manazel Deira
+DX015223000	Burj Nahar Mall
+DX008124013	Abdulla Ali Bin Haider Building - Rooftop Dxb1971
+DX002205000	Al Fattan
+DX001223000	HH Sheikh Ahmed Bin Rashid Al Maktoum Building
+DX005966000	AB Plaza 7
+DX015133000	Bin Shabib Mall & Residence
+DX008806001	Essa Al Tani Building DX008806001
+DX015948000	Al Jazeera Bldg(Plot1341040)
+DX000461000	FAB 916 Building - PLot No 1340916
+DX002201000	AL SARRAF RESIDENCE
+DX018087000	AL ZAHRA Residence
+DX013199000	Suhail Saif Humaid Bin Bader Alaleeli Residential Bldg
+DX018082000	AISHA ABDULLA AHMAD LOOTAH
+DX018809000	Wasl Building R1088
+DX019840000	AL SAUD COMPANY Bldg Plot No. 247-0108
+DX017694000	Multaqa Avenue - Block A,B1,B2,C1,C2,D
+DX018179000	Residential Building Plot No-232-6177
+DX000989000	Al Mashoura Building
+DX002336000	WASL Building R440
+DX002594000	Al Mamzar 948 Building
+DX018601000	Soul Avenue Tower A,B
+DX000463000	Al Mamzar 1030 Building
+DX007819000	Dreem tower_Al Mamzar
+DX000633000	Sky Building
+DX002520000	K5 Building
+DX002871000	Awqaf Building 250-Block B
+DX002872000	Awqaf Building 250-Block D
+DX002873000	Awqaf Building 250-Block C
+DX006368000	Al Masraf Building
+DX011054000	AL KHAYYAL BUILDING # 103 DUBAI
+DX013680000	Al Qusais Building
+DX001465000	AL BUSTAN CENTRE - BLOCKS 1 - 6
+DX000613000	Sheikh Suhail Building - Block A & B
+DX014373000	GRAND AVENUE BUILDING BLOCK A & B
+DX009453027	DUBAI RESIDENTIAL OASIS - BLOCKS 1 - 5
+DX000567000	ARABILLA BUILDING BLOCKS A - D
+DX006836000	Al Bin Fahad Building 4 Blocks A & B
+DX000619000	SHEIKHA FATIMA BUILDING
+DX002323000	OMAN HOUSE
+DX003730000	NASSER AL BASTAKI BUILDING
+DX003245000	DUBAI RESIDENTIAL OASIS - BLOCK 4
+DX009404000	BELHASA GOLDEN RESIDENCE
+DX000993000	Al Raha Building_3343
+DX007429000	Al Ahbabi Building - 2
+DX006851000	Abdullah Khalifa Building
+DX007113000	AB Plaza 8
+DX006838000	Smj-2 City Tower
+DX002203000	Saeed Bin Thani Building
+DX000305000	Omar M Bin Dhaher Building
+DX007054000	NAWRAS TOWER
+DX002306000	MANZIL TOWER
+DX011193000	Kasco Tower
+DX019769000	K1 BUILDING
+DX003835000	He Rashid Abdullah Al-Nuaimi Building
+DX002641000	Garden Apartment B
+DX000361000	Dubai Cooperative Society Building
+DX003570000	Dubai Chambers
+DX003704000	DEYAAR PROPERTY AL BEL HUB BUILDING B
+DX000610000	DANAT AL MAMZAR BUILDING
+DX000577000	Bu Haleeba Gold Building
+DX008792010	Ibrahim Jaffer Foulad Building
+DX000477000	Bin Bishr Building
+DX002955000	AL YASMEEN BUILDING
+DX008234000	Al Wasl Building - Block Qa
+DX003580000	Al Subaehi Building
+DX000626000	Al Shaali Marine Building
+DX000304000	AL QUSAIS BUILDING MJN
+DX000308000	Al Mazoon Building - Block A
+DX002593000	Al Mamzar 913
+DX003700000	Al Khayaal Building 102
+DX018180000	Al Joud Building
+DX014142000	Al Hazm Building
+DX003714000	Abdullah Saeed Belhab Building
+DX002196000	Abdulla Al Fahed Building - 2
+DX004017000	Abaya Mall
+DX011189000	ALFALASI
+DX003438000	Al Dar Building - Block B
+DX006842000	Shakhiboot Ali Seed Al Kabi Building 13
+DX022872000	MUHAISINAH F05
+DX013646000	Emirates 6 Building Block C
+DX002609000	Central Building - Rooftop-Dxb2938
+DX002639013	Courtyard 1d
+DX016598000	MAHA RESIDENCE
+DX003695000	Ptc Building
+DX011529000	Wasl Oasis 2 - Building 15
+DX000565000	AL Mamzar
+DX013202000	ABDUL AZIZ AL MAJID
+DX002626000	MOZNA BUILDING - RESIDENCE BLOCK
+DX009324000	Al Fahad Building
+DX000479000	Dar Al Maha
+DX016807000	MUZOON 11
+DX003651000	IBRAHIM AL ZAROUNI BUILDING
+DX005948068	Emirates 6 Building Block A
+DX022874000	DIYAR
+DX015572000	AMIR BUILDING
+DX000231000	Al Safia Building
+DX000632000	The Ab Plaza 2
+DX000620000	Al Biyat Building
+DX000481000	Ibrahim Bin Salah Building
+DX002439000	Sajaya 2
+DX002308000	Al Telal House 1 Building
+DX000307000	FORTUNE CLASSIC
+DX015766000	DX015766000
+DX002195000	DX002195000
+DX000997000	DX000997000
+DX000550000	DX000550000
+DX016662000	DX016662000
+DX002206000	DX002206000
+DX015902000	DX015902000
+DX000675000	DX000675000
+DX002340000	DX002340000
+DX002870000	DX002870000
+DX011192000	DX011192000
+DX011698000	DX011698000
+DX015765000	DX015765000
+DX019820000	DX019820000
+DX016604000	Wasl Oasis 3 - R500
+DX006360000	Avani Hotel And Center Residence Block B
+DX016651000	MANSOOR BUILDING
+DX020619000	CITY AVENUE APARTMENT
+DX020559000	Concord Tower
+DX009910000	CAPITAL
+DX011607000	ILIYAA1
+DX003720000	Old Obaidulla Building 3
+DX021120000	AL GAZAL Building
+DX009419000	Fatimah Saleh Building
+DX006265000	Essa Al Tani Building
+DX003722000	Old Obaidulla Building 5
+DX008638000	Bin Dahi Building
+DX010954000	Nasser Khamid Building
+DX018182000	DX018182000
+DX005173000	ABDULLA BIN AHMED
+DX000584000	ABN AMRO Building
+DX018086000	DX018086000
+DX000624000	AL Sayed Abdullah Building
+DX009867000	SHEIK RASHID COLONY
+DX020850000	SULTAN MAJID RASHED LOOTAH
+DX001975000	AL MURAQQABAT-Warba Shooping Centre
+DX002350000	Wasl Building R434
+DX003703000	ALI BEL HAB BUILDING A
+DX000628000	ATRIUM PLAZA BUILDING
+DX018265000	AHMAD SAIF MOHAMMAD ALFALASI
+DX020597000	DX020597000
+DX021785000	DX021785000
+DX020555000	DX020555000
+DX020556000	DX020556000
+DX022057000	DX022057000
+DX005037000	Al Baker Plaza 9
+DX001828000	Al Shoula Building
+DX004627000	Syed Mohd. Butti al qubaizi
+DX004567000	STAR RESIDENCE BUILDING
+DX000289000	Al Mulla Plaza_Vertical Cabling(IDF)_4973
+DX005330000	IFFCO Al Ras_1977
+DX002844000	Al Aman House_2829
+DX002814000	Al Wahda Building_4792
+DX000640000	B62 Building/Sheikh Rashid Building
+DX007903000	API residency (Plot 2310338)
+DX001070000	Al Gurg Twin Tower A & B
+DX000293000	Al Maria 1
+DX009613000	AL BARAHA BUILDING
+DX000290000	Sama Residence
+DX004995000	Al Waleed Tower
+DX009668000	Dubai Star Building
+DX015020000	Salem Saeed Mohamed Aljaberi (2310295)
+DX015021000	AL NAHDA HOMES
+DX015574000	Hamdan Al Sayyah Tower 1
+DX017272000	Al WAIDAD BUILDING (Plot 2310338)
+DX009325007	Al Kazim Building
+DX004004000	Latifa Tower_AL MAMZAR
+DX004009000	AL MULLA 2 BUILDING
+DX014128000	R1004-2 Wasl District Building B
+DX000459000	Al Ka'abi Building Al Nahda 1
+DX004619000	AL FARAH PLAZA
+DX015736000	Wasal P1037
+DX003026000	AL MATAR BLDG
+DX010755000	Mohammed Al Zarooni
+DX000336000	Sharaf ud Din Al Sayed Mohd Hussain
+DX004011000	JUMA AMAN
+DX002675000	Al Nawras Residence Block A and B
+DX019048000	Ned Investments N198 Tower
+DX003056000	Burj Al Jabri
+DX008115000	Al Wasl Building 41
+DX002400000	OBS TOWER
+DX010832000	MATAR MOHAMED AHMED AL TAYER TOWER
+DX003043000	Mai Tower_2834
+DX000329000	HESMA-1 BUILDING
+DX000658000	EASA SALEH AL GURG TOWER 2
+DX004008000	Zafrana Building
+DX004010000	Sheikha Alya Building
+DX005607000	Easa Saleh Al Gurg Tower 3
+DX000665000	Dubai Creek Tower
+DX003492000	BELRESHEED BUILDING 28
+DX009761000	Amani Residence - Rooftop-Dxb1814
+DX011525000	Al Zarooni 2
+DX001045000	Al Murjan Tower
+DX003953000	Port Saeed Building
+DX003988000	City Gate Building
+DX006339000	AL OTHMAN BUILDING
+DX009006021	Fatima Saleh Building
+DX022901000	BURJ SHAMMA BLDG
+DX004420000	Abasi Building
+DX002402000	Beit Al Khair Society Building
+DX004563000	Hassani 4 Building
+DX001025000	Wasl P572
+DX001027000	Sheikh Ahmed Broy Khalifa
+DX001046000	Al Magrudy Residence
+DX009538000	Blue 3 Building
+DX004860000	Ahli House C Building
+DX004994000	Abdul Aziz Al Majid Tower
+DX000371000	Burj Al Noor 1
+DX013392000	BIN JUMA 6
+DX005035000	Bin Juma 3
+DX005032000	BIN JUMA 2
+DX005033000	BIN JUMA 1
+DX006158000	Mobile Plaza
+DX004600000	DAR AL SAHIL BUILDING
+DX000328000	Al Ketbi Building
+DX001039000	Al Wasl Building P599
+DX011420000	Al Nahda View Building
+DX004599000	AL NOOR BUILDING 2
+DX005278000	ANDALOSIA  ONE TOWER
+DX001060000	KHALIFA AL DABOOS
+DX003971000	Zeenah Building
+DX004005000	Hessa Tower
+DX004574000	484 BUILDING
+DX011598000	Bank Building
+DX005109000	The Trio
+DX005209000	Bin Huraiz 2
+DX002397000	Ss Lootah 3 Building
+DX002229000	Abdul Rasool Building
+DX016642000	Jms Building
+DX004192000	Al Helou Building
+DX005269000	Al Nahda 2 - Special Need Building
+DX000278000	Al Nahda Tower 1
+DX020589000	AL SHARHAN BLDG
+DX004991000	Al Sedrah Tower
+DX002204000	DX002204000
+DX001036000	DX001036000
+DX004595000	DX004595000
+DX015573000	DX015573000
+DX011354000	DX011354000
+DX001071000	DX001071000
+DX016633000	DX016633000
+DX001031000	DX001031000
+DX015272000	DX015272000
+DX004226000	DX004226000
+DX016640000	DX016640000
+DX002676000	DX002676000
+DX002067000	DX002067000
+DX003058000	DX003058000
+DX004588000	DX004588000
+DX005036000	DX005036000
+DX005277000	DX005277000
+DX007904000	DX007904000
+DX011485000	DX011485000
+DX016638000	DX016638000
+DX019047000	DX019047000
+DX003057000	AHLI HOUSE A
+DX014614000	NOOR AL TALIF
+DX021223000	BURJ AL NOOR 4
+DX000274000	PORT SAEED PLAZA
+DX013391000	Bin Juma 5
+DX013044000	Al-Marfa Tower
+DX002072000	Mohd Abdullah Sulaiman
+DX000260000	Jaber Abdulla Mohd
+DX000262000	DX000262000
+DX005764000	MOHD RAFI MOHD SAEED
+DX003907000	SHK KHALID BIN ZAYAD
+DX005353000	SULTAN AND AHMAD ABNA MUSBAH AL-SWAIDI
+DX018620000	ABDULRAZAQ ALI HASSAN ALZAROUNI,
+DX009005000	MAJED THANI ALI BELAISHA AL FALASI
+DX007900000	NASMA TOWER
+DX011580000	Shaheen Building
+DX002013000	Addiyar Building
+DX000970000	WASL AL KARAMA R421 B
+DX001990000	Al Wasl Building #R420, Al Karama
+DX008670000	Hamsah A Building
+DX018823000	Al Safa1 - Block A - Building 6
+DX018815000	Al SAFA 1 -Block B Building 1
+DX018816000	Al SAFA 1 -Block B Building 2
+DX018817000	Al SAFA 1 -Block B Building 4
+DX018822000	Al SAFA 1 -Block B Building 5
+DX011127000	Rafaa C Building
+DX002022000	Rawadat Al Wasl Building
+DX003197000	Jumeirah Palm Residence
+DX018827000	Al Safa1 - Block A - Building 8
+DX018819000	Al Safa1 - Block A - Building 4
+DX018824000	Al Safa1 - Block A - Building 5
+DX018825000	Al SAFA 1 -Block B Building 8
+DX018821000	Al SAFA 1 -Block B Building 6
+DX014792000	Al Ferdous Building 2
+DX014793000	Al Ferdous Building 1
+DX018814000	Al Safa1 - Block A - Building 2
+DX018820000	Al Safa1 - Block A - Building 3
+DX019411000	Residential Building Plot No 3170262
+DX017312000	Al Melaheyah Plaza Plot No 3210171
+DX016680000	South Heights Towers
+DX009583000	Al Fajer Complex
+DX011051000	Dar Al Wasl
+DX018818000	Al SAFA 1 -Block B Building 3
+DX000587000	Hussain Naser Lootha
+DX014791000	Al Ferdous Building 3
+DX005503000	PARK RESIDENCE / DUBAI CENTER FOR SPECIAL NEEDS
+DX003820000	Al Badaa Oasis Building
+DX003823000	Centro Building
+DX002139000	Yousuf Al Otaiba Building
+DX007401000	Wilson Building Rooftop - Dxb2450
+DX000589000	Hitoof Building
+DX000287000	Ofis Building
+DX010130000	Wasl Amber
+DX014926000	Wasl Topaz
+DX000514000	Al Karama Center
+DX012076000	Al Raffa Residence
+DX000418000	Al Rais Shopping Center
+DX001967000	Al Yateen Building - Residential Block
+DX001927000	Atre - Manazel Building - Mankool
+DX002537000	Al Mulla Al Souq Al Kabeer 1
+DX009577000	Majid Bin Sultan Building
+DX002035000	Al Samaya Building
+DX002021000	Bank Of Baroda - Sheikh Hamdan Building
+DX002018000	Sheikh Majid Building
+DX002040000	Al Wasl Building
+DX000873000	Al Abbas Building 2
+DX000743000	Emerald Continental Building
+DX000784000	Bin Khalid Building
+DX000714000	Jawan Salem Al Dhaheri Bldg
+DX000755000	Mandarin Building
+DX002132000	Metha Plaza Block B
+DX004636000	Al Hamriya Palace 2
+DX002034000	Mazaya Centre Pr1063
+DX002036000	Al Wadi
+DX015484000	AL BADA PLAZA
+DX000785000	Sohail Building
+DX000747000	Al Ain Center
+DX000581000	Ascana
+DX000521000	Al Waleed-1
+DX001144000	Al Tayer Building
+DX000585000	Ajsm Building Block B
+DX000513000	Al Attar Shopping Mal
+DX002114000	METHA PLAZA BLOCK C
+DX008358006	Al Kifaf 2 Building
+DX008372008	G7 Building
+DX002174000	Al Deyafa Building
+DX002893000	Ahmed Obaid Al Garsh
+DX000618000	Al Tayer Real Estate P256 Karama
+DX018828000	Al Safa1 - Block A - Building 7
+DX002418000	Reem 1 Building
+DX000968000	Umm Hurair Building
+DX009294000	Al Jaflah Building
+DX003489000	DX003489000
+DX011551000	DX011551000
+DX002109000	DX002109000
+DX000511000	DX000511000
+DX000498000	DX000498000
+DX009285000	DX009285000
+DX003599000	DX003599000
+DX000333000	DX000333000
+DX000532000	DX000532000
+DX000763000	DX000763000
+DX000767000	DX000767000
+DX000769000	DX000769000
+DX018826000	Al SAFA 1 -Block B Building 7
+DX000962000	Interiors Building
+DX010615000	Al Bafta Grand
+DX008379009	Olympus Building
+DX010489000	Wasl Ivory-R1016
+DX000594000	Al Tayer Real Estate - Al Manzel Karama
+DX000798000	Al Nasr Palace
+DX004703018	Ayhacor Building
+DX001396000	Al Shraifi 1
+DX004545000	Atkins
+DX012051000	Wasl Quartz
+DX000334000	Sh Ahmed Rashid Building
+DX000799000	AL NASIR SPORTS CLUB
+DX001929000	HH SHK Hamdan
+DX022854000	AL SHAFAR
+DX021446000	CANAL FRONT RESIDENCESSAFA A
+DX011113000	JUMA ALMAJID ABDULLA
+DX005343000	BIN SAYED
+DX014714000	AL GHURAIR REAL ESTATE
+DX003547000	ABDUL RAZAK BIN ABDUL AZIZ
+DX002141000	AL SHAIKH AHMAD BIN SAEED AAL MAKTOUM, 322-161
+DX008771000	DX008771000
+DX000597000	Sh Shaik A Bint Saeed
+DX014712000	AL ZAROONI
+DX001419000	Juma Al Majid Abdulla
+DX014716000	AL KHALAFI
+DX022774000	AL SHERKAL
+DX003549000	FAISAL ABDUL MUHSAIN AL KHATER
+DX000509000	ABDULRAZAQ ALI HASSAN AL ZAROUNI
+DX000877000	BURJUMAN RESIDENCE D
+DX008370006	Sheikh Hamdan colony – Y1
+DX003288000	DX003288000
+DX021669000	DX021669000
+DX017073000	DX017073000
+DX000373000	DX000373000
+DX020402000	DX020402000
+DX018483000	DX018483000
+DX008981000	DX008981000
+DX002499000	DX002499000
+DX000937000	DX000937000
+DX017359000	DX017359000
+DX009137000	Barsha oasis apartments
+DX006135000	Rolex Tower
+DX002937000	Latifa Tower
+DX002386000	Al Meraikhi Tower
+DX002369000	21 Century Tower
+DX003558000	Doctor Khalifa Building 2
+DX002843000	Ascana Building
+DX002375000	Sky Tower
+DX000324000	Capricorn Tower
+DX003980000	SAMA TOWER
+DX000647000	Al Manal Tower (52 Al Wasl Tower), Sheikh Zayed Road
+DX003989000	BURJ AL SALAM
+DX002912000	Micallef apartments
+DX003320000	Dutco Building
+DX001791000	Mohd. Zainal Faraidooni Building
+DX001318000	UP Tower
+DX002947000	Blue Tower Dubai
+DX003563000	Desert Charm building
+DX002374000	Al Attar Tower 1
+DX010636000	Al Wasl Vita @ Al Wasl Road
+DX003318000	Maryam AL Owais Building
+DX013934000	The Grid
+DX002385000	Aspin Tower
+DX003946000	WASL AL BARSHA OFFICE BUILDING ROOFTOP-DXB2844
+DX013958000	Seychelles
+DX002362000	Al kawakeb Bldg A_4832
+DX002363000	Al kawakeb Bldg B_4833
+DX002364000	Al kawakeb Bldg C_4834
+DX002366000	Al Kawakeb Bldg E_4836
+DX003003000	Al Rostamani Maze Tower_3553
+DX002370000	Oasis Tower
+DX001221000	Silicon Star 1
+DX011777000	Polo Building
+DX009342000	Jawaher Buildings
+DX011405000	Mohammed Rafi Building
+DX013215000	Vienna building
+DX013007000	Hassan Abdulla Ahmed Al Bahri Building
+DX002372000	Ghaya Residence
+DX012988000	Abdulrahman Adhed Rashed Almheiri
+DX006087000	Al Ansari Business center
+DX014744000	Barsha Modern Apartments
+DX002151000	ZAKS building /Al Barsha Palace
+DX014901000	Zee Zee Tower
+DX011436000	The Blue Oasis
+DX014170000	The Azure Residence
+DX017366000	Residential Building, Plot No. 27-035
+DX014916000	Larimarl apartments
+DX001321000	White Crown tower
+DX001323000	Saeed Tower 1
+DX002384000	Al Wafa Tower
+DX016679000	A - Tower
+DX000321000	DWTC - The Apartments Block C
+DX000320000	The Apartments Block B
+DX012223000	Binghatti Horizons
+DX003276000	The Sanctuary
+DX011455000	Venezia Residence
+DX002377000	Saeed Tower 2
+DX006085000	Saleh Bin Lahej Building 361
+DX002529000	Saleh Bin Lahej Building
+DX001817000	Tulip Building
+DX007945000	Al Tayer Building (Manazel Al Barsha)
+DX000325000	Al Ghadeer tower
+DX005761000	Sevanam Crown
+DX001780000	City House 1
+DX014917000	Al Thowima Residences
+DX011752000	Silicon Gate 4
+DX011416000	Al Fahad 5 Building
+DX012858000	Grand Al Bahri Building
+DX012230000	Binghatti Vista
+DX016718000	Al Fareej Courtyard
+DX015810000	Al Ghurair Properties
+DX012720000	Cartel 2
+DX012834000	Al Dana Building
+DX012136000	Mohamed Al Zarooni Building - DSO
+DX018187000	Residential Building - Plot 4210284
+DX002841000	Al Wasl R445
+DX001336000	Abdulla Al Rostamani Twin Tower A
+DX001459000	The Warqaa Courtyard
+DX002842000	Al Sayagh building
+DX001074000	Palace Tower 1- Residence and Office Block
+DX000648000	Zabeel Tower
+DX007545000	Al Maha tower A
+DX011938000	Barsha Platinum
+DX017463000	Nada Building (Plot No. 373-9365)
+DX019286000	Madinat Jumeirah Living - Lamtara 1 And 2
+DX010874000	La Vista Residence 3
+DX012742000	Silicon Building
+DX008703000	Palacio Tower
+DX011699000	Silicon Heights 2
+DX010760000	Al Liwan Building 2
+DX008951000	Tulip Oasis 1
+DX011501000	Binghatti apartments
+DX012737000	Platinum Residence 1
+DX012164000	Emirates Tower 1
+DX012159000	Emirates Tower 3
+DX012156000	Emirates Tower 4
+DX012155000	Emirates Tower 5
+DX010339000	Emirates Tower 6
+DX010338000	Emirates Tower 7
+DX012676000	Arabian Gate DSO
+DX005208000	Silicon Avenue
+DX001852000	Axis 4
+DX003386000	National Bonds Oasis Building
+DX012668000	S.O.1 Building
+DX012670000	Art 9
+DX007318000	Oasis Star Building
+DX001754000	The Narcissus
+DX012661000	Topaz Residence (Laguna Building)
+DX009409000	La Vista residence 2
+DX011324000	Sunrise Building
+DX012146000	Sondos Oasis
+DX011700000	Binghatti Gardens
+DX012237000	Sunshine Residence
+DX001335000	Abdul Wahid Al Rostamani Tower B
+DX010882000	Binghatti Residences
+DX011647000	Al Waleed Oasis
+DX011935000	Tulip Oasis 3 (Al Khair Building)
+DX001111000	Silicon Boulevard Park Terrace
+DX001438000	Al Wasl Sports Club Building Plot 4210298
+DX001073000	Spring Oasis Tower
+DX001113000	Oasis High Park
+DX001515000	Danube Building
+DX001757000	Axis 3
+DX003404000	Axis Residence 8
+DX003418000	Khan Saheb 2
+DX003566000	Axis 5 Residences Building
+DX004715000	ARJ Sapphire Building
+DX008729000	Al Owais Building
+DX008950000	Al Liwan Building 1
+DX009289000	Art Residence
+DX009341000	Cordoba Palace
+DX009356000	Axis Residence 6
+DX009408000	La Vista Residence 1
+DX011386000	Hessa Building
+DX011728000	DSO - S Residence
+DX012162000	Emirates Tower 2
+DX012238000	Binghatti Views
+DX012242000	Altia Residence
+DX012663000	TOPAZ RESIDENCE 1
+DX012692000	Mirage 3 Residence
+DX012697000	La Vista Residence 5
+DX012698000	Al Manal 2 Residence
+DX012704000	Liwa Oasis 2
+DX012719000	Binghatti Pearls
+DX012722000	Binghatti Crystals
+DX012731000	MM Towers BLOCK A,B
+DX013164000	Sarraf Building
+DX013836000	Al Bafta Grand Tower
+DX001116000	Ruby Residence
+DX001208000	Dunes Building
+DX001514000	Silicon Star 2
+DX001763000	University View Building Block C
+DX001764000	University View Building Block A
+DX002381000	AL HAWAI TOWER
+DX003099000	Hill Side Condominium 1
+DX003104000	Hill Side Condominium 6
+DX003105000	Hill Side Condominium 7
+DX003387000	Mirage Residence
+DX003395000	Jade Residence
+DX003403000	Sapphire Residence
+DX003483000	Al barsha Twin Tower B
+DX005923000	Khoori Building 01
+DX006086000	Al Zarooni Building
+DX009343000	City Oasis 1
+DX009410000	Al Thuraya Building
+DX009785000	Silicon Gates - 3
+DX010592000	Silicon Gates 2
+DX010658000	Al Basha 3
+DX010914000	Nibras Oasis 1
+DX011136000	Tulip Oasis 2
+DX011214000	NR BUILDING
+DX011227000	CITY OASIS 2
+DX011774000	Lynx Tower - DSO
+DX011936000	Waleed Al Alami Building
+DX012228000	UNIESTATE MILLENNIUM TOWER
+DX012680000	POINT WEST
+DX008226000	Silicon Heights
+DX012691000	Al Falak Residence
+DX012705000	LIWA OASIS 1
+DX012721000	Iliyaa 3
+DX012750000	DHP Residency
+DX014141000	Al Telal 14 Building_AL BARSHA FIRST
+DX014314000	Wasl Crystal-1 R477
+DX003102000	Hill Side Condominium 4
+DX001117000	Al Batha Building
+DX001334000	Sahara Tower
+DX001749000	SAEED AHMED NASSER LOOTHA
+DX001758000	Axis 1 Residences 1 - Block A & B
+DX001818000	Sunflower Building
+DX001819000	Rose Building (Al Murooj Complex)
+DX003389000	Axis 1 Residences - 1 Block C & D
+DX007677000	Lulu Building
+DX008830000	Sheikh Ahmed Al Murr Building
+DX011230000	MIR4 Building
+DX011478000	CITY TOWER
+DX011753000	Platinum Residence 2
+DX012677000	Emerald Residence
+DX012745000	Binghatti Diamonds
+DX012749000	Al Waleed Oasis 2
+DX012741000	Binghati Platinum
+DX011696000	Al Telal 11
+DX012713000	Binghati Star
+DX003564000	AHMED ABDUL MUTI
+DX013985000	Duja Tower
+DX008217000	Coral Residence
+DX000319000	DWTC Residence
+DX001324000	Saeed Tower
+DX012075000	Binghati Terrace
+DX014290000	CENTURION RESIDENCES
+DX003108000	Al Badia Building
+DX011401000	Al Rashid Building
+DX001816000	Violet Building - Al Murooj Complex
+DX016698000	Sbo Tower
+DX001457000	Raja And Sister Building
+DX011661000	CITY OASIS 3
+DX016816000	ATA RESIDENCE
+DX001320000	Ascot Park Palace_Vertical Cabling(IDF)_4983
+DX015017000	Al Tayer Al Manazel - Gharhoud_7749
+DX008713000	Al Shafar Building Rooftop-Dxb1400
+DX015987000	Al Ghurair Apartments
+DX003426000	ABDULLAH MOHD ABULLAH SONS BUILDING
+DX013033000	S.S LOOTAH BUILDING
+DX010881000	Nibras Oasis 2 Building
+DX013014000	Moj Residence
+DX012671000	Liwa Residence
+DX012707000	DAR MUNIRA
+DX014500000	CITY 4 BUILDING
+DX012227000	Binghatti Point
+DX010810000	Al Warqaa Building
+DX012738000	Al Jawahara Building
+DX017751000	ABDUL WAHED BIN SHABIB 36
+DX003109000	Dfc Marsa Plaza - Block A
+DX003100000	Hill Side Condominium 2
+DX012853000	Dulf Tower 2
+DX006151000	Deyaar Building
+DX003103000	Hill Side Condominium 5
+DX012950000	Rosah Building
+DX001765000	University View Building Block B
+DX012855000	Ali Rahma Alowais Residential Building Plot - 4210592
+DX012860000	Ananas Al Warqa
+DX008883000	BEACH HOTEL APARTMENT
+DX001728000	Saratoga Complex Block C-D/E1-E2
+DX001751000	Sand Dune - Al Arouba
+DX001770000	Al Waleed Ba 01
+DX012835000	Ofaira Al Falasi_Plot No_4210618
+DX012993000	Al Warqaa 4210116
+DX008727000	GARGASH ENTERPRISES
+DX001322000	White Swan Building
+DX007538000	Al Bahri Building
+DX002365000	Al kawakeb Bldg D_4835
+DX019145000	Madinat Jumeirah Living Lamtara 3, Rahaal 1 and Rahaal 2
+DX010960000	Al Mazyona
+DX003101000	Hill Side Condominium 3
+DX001458000	Awqaf Sheikha Latifa Building
+DX012902000	Mai Tower
+DX012905000	Abdullah Al Owais Building
+DX012906000	Al Malik Building
+DX011231000	Al Matrooshi Building
+DX013024000	Al Falasi 3
+DX012968000	Ghala Prime Building
+DX012945000	Abu Shahab 1 Building
+DX011376000	Loussane building
+DX010969000	New Jumma Bin Humaidan Building
+DX010878000	Noor Building
+DX001439000	Hamad Sultan Saif Beljafla Building
+DX008905000	Noori Building
+DX001115000	Al Nayli 9 Building
+DX012767000	Makeen Residence
+DX006326000	Ajyal Building
+DX001332000	AL SAFA TOWER
+DX005922000	DX005922000
+DX012930000	DX012930000
+DX011219000	DX011219000
+DX001516000	DX001516000
+DX012700000	DX012700000
+DX016017000	DX016017000
+DX011779000	DX011779000
+DX001417000	DX001417000
+DX003588000	DX003588000
+DX009411000	DX009411000
+DX010465000	DX010465000
+DX011228000	DX011228000
+DX011391000	DX011391000
+DX016699000	DX016699000
+DX002378000	Skyline Residence
+DX007971000	DX007971000
+DX001217000	DX001217000
+DX010682000	DX010682000
+DX017461000	DX017461000
+DX002857000	RASHID BIN THANI KHALIFA AL THANI
+DX001747000	Rose 2
+DX021457000	Rocky Building
+DX009355000	La vista residence 6
+DX012681000	Topaz Residence 2
+DX012664000	Topaz Residence 3
+DX011395000	Trio Apartments B Block
+DX021765000	Hamda Building
+DX013009000	DX013009000
+DX013008000	DX013008000
+DX012947000	DX012947000
+DX012891000	DX012891000
+DX012925000	DX012925000
+DX002532000	DX002532000
+DX007943000	DX007943000
+DX018976000	DX018976000
+DX021353000	DX021353000
+DX021436000	DX021436000
+DX021856000	DX021856000
+DX021860000	DX021860000
+DX022985000	DX022985000
+DX022991000	DX022991000
+DX023045000	DX023045000
+DX024035000	DX024035000
+DX024036000	DX024036000
+DX017668000	Najmat Al Jadaf
+DX012057000	Maysoon 3
+DX014904000	Injazat Building – Al Jadaf
+DX014981000	Soukna Bldg
+DX013759000	Al Ahli Building
+DX015929000	Dubai Sports Council Residential Building
+DX015931000	Emerald Jadaf Building Plot no 3261064
+DX017444000	Gargash Tower Plot No - 6730919
+DX018678000	Dome Building
+DX019118000	SALEH BUILDING
+DX016714000	RESIDENTIAL BUILDING - Plot No 3261239
+DX011959000	Polo Residence Building B04/B05
+DX018172000	Palma Tower (Plot No 3261005)
+DX014906000	AL RIMAL BUILDING
+DX011988000	THE ONYX TOWER 2_8072
+DX015907000	Al Waleed Garden (Plot No - 3261271)
+DX018607000	Residential Bldg Plot No 3261016 ( Al Durrah Building )
+DX011962000	Polo Residence Building B01/B02
+DX013444000	Jadaf Views Building
+DX018597000	Emerald Jadaf-1
+DX014903000	Al Khayyal Building
+DX011954000	POLO RESIDENCE BUILDING C04
+DX014666000	Koa Canvas
+DX017987000	INJAZZAT RESIDENCE
+DX011961000	Polo Residence Building B03
+DX011949000	Polo Residence Building C9
+DX019113000	Residential Building - Plot 3260971
+DX011965000	Polo Residence Building A02/A03
+DX011963000	Polo Residence Building A04
+DX011953000	Polo Residence Building C05/C06
+DX011951000	Polo Residence Building C07/C08
+DX019117000	Palma
+DX019116000	Jadaf Western
+DX002049000	Escape Tower
+DX009447000	48 BURJ GATE
+DX002052000	Falcon Tower
+DX011956000	Polo Residence Building C03
+DX014167000	JAM (Juma Al Majid) Tower
+DX021726000	Al Meria
+DX014737000	DX014737000
+DX015933000	DX015933000
+DX015935000	DX015935000
+DX017334000	DX017334000
+DX017370000	DX017370000
+DX019119000	DX019119000
+DX020934000	DX020934000
+DX011966000	Polo Residence Building A01
+DX014907000	SHK Apartment
+DX023581000	DX023581000
+DX022420000	DX022420000
+DX021727000	DX021727000
+DX023839000	AL SUWAIDI
+DX016279000	DX016279000
+DX023665000	SAMA AL JADAF
+DX017137000	DX017137000
+DX017138000	DX017138000
+`;
+
+/* ---------- SHARJAH (SH) ---------- */
+const DATA_SHARJAH = `
+SH005314000	Robot Park Tower
+SH009658000	Al Baker Tower 5
+SH009659000	Al Waha Residence Tower
+SH005018000	Yas Building
+SH005017000	Beynuna Tower
+SH005020000	Dhafrah Tower
+SH005019000	Al Ain Tower
+SH006974000	Emirates Tower
+SH007375000	AL HUDA 2 TOWER
+SH004156000	HIND TOWER
+SH010264000	Danat Al Sharjah Building
+SH009617000	EMESA TOWER
+SH011304000	Al Seer Tower
+SH000999000	Al Anwar Tower
+SH009884000	Al Buhaira Towers Block B
+SH004992000	Danat Al Khan Tower
+SH000530000	Khaleej Time Building
+SH000269000	Buhairah National Insurance Bldg
+SH000523000	Bin Ham Tower A,B,C
+SH000160000	Al Shiba Tower Block A and B
+SH000157000	AL Nahda Tower Block A,B,C,D
+SH001944000	Al Jabari Building
+SH000392000	AL OWAIS TOWER
+SH006971000	Al Malak Tower
+SH021189000	Sahara Tower 6 , Block A
+SH001277000	Al Sahiba Tower
+SH016345000	Al Saadah Tower
+SH003334000	Al Nahda - Al Imran Tower
+SH013915000	Abdul Aziz Al Majid Tower 3 Block A3,B3
+SH001811000	ABBCO Tower, GF GSM Room, Al Nahda 1
+SH007803000	Zakhir Tower 1
+SH016347000	ASAS Tower
+SH000165000	Sharjah Gate Tower
+SH009885000	Al Buhaira Towers Block A
+SH001243000	BUSTAN TOWER A
+SH000115000	Bustan Tower C
+SH018242000	Al Rayyan Complex_3268
+SH006676000	Al Nukassa Building
+SH007351000	Style Tower
+SH004319000	Majestic Tower
+SH007352000	MAWJA TOWER
+SH014823000	Al Qadesia Block A
+SH001812000	Al Qadesia Block B
+SH004273000	Abdul Aziz Moh'd Majid block C2
+SH002665000	Abdul Aziz Moh'd Majid block B2
+SH004272000	Abdul Aziz Moh'd Majid block A2
+SH008461000	Manazil Apartment 3
+SH000498000	Al Asmawi Tower
+SH000464000	Al Sham Tower
+SH000147000	Al Nahda_Abdul Aziz Al Majid Tower 1 - Block C
+SH021819000	Al Mazouria Tower
+SH021694000	Manazel 6 residences and Pullmen hotel
+SH010607000	Manazil Tower 5 Block A & B
+SH000264000	AL JAZEERI TOWER 20
+SH000276000	Zakhir Tower 3
+SH000484000	YAMAHA TOWER
+SH006671000	Al Khair Building Block A
+SH000163000	Juma Al Majid Towers Block B
+SH000162000	Juma Al Majid Towers Block A
+SH021799000	Al Abdul Al Majid Bldg – Al Nahda
+SH018660000	Abdul Aziz Al Majid Tower 4
+SH000170000	Sahara Tower-1
+SH004813000	Sahara Tower-2
+SH014486000	Sahara Tower-3
+SH018244000	Sahara Tower-4
+SH016605000	Sahara Tower-5
+SH000393000	Al Reyyan Tower
+SH020456000	MOHD ABDALAZIZ LOOTAH
+SH002888000	Al Zain Tower
+SH003178000	Sheikh Hamdan Building
+SH000150000	Al Reef 1 Tower
+SH021012000	Future 3 Tower
+SH002664000	Al Nahda Sahara Plaza A,B,C,D
+SH000136000	TAMMI 2 Building _AL NAHDA (HC)
+SH003336000	ALIOMRAN BUILDING BLOCK A and B
+SH002910000	ANEEQA TOWER
+SH000130000	Shaikha Hessa Tower
+SH013672000	Al Maha Towers
+SH021133000	Al Khaleej 3 Building
+SH005015000	Moon Tower_1523
+SH001246000	Al Khaleej 1 Building
+SH015614000	R&S Building
+SH000132000	SHAIKHALULU TOWER 2_3745
+SH000149000	Saeed Mohammed Butti M Al Qebaisi (NMC Accommodation)
+SH001217000	YAMAHA TOWER SH001217000
+SH005014000	Al Reef 1 Tower SH005014000
+SH000270000	Manazil Tower 2
+SH021158000	White House Tower 2
+SH013474000	AL Manara tower 2
+SH005013000	BM Tower 1
+SH000161000	ASSWAILEM BUILDING
+SH000152000	Al Wazir Building 2
+SH000480000	Al suwaidi tower
+SH000113000	Al Nahda Tower A
+SH001810000	Al Nasir Tower 2
+SH000117000	Hafiz Hussaiin Building
+SH021159000	Petra Tower
+SH001262000	PAVILLION BUILDING
+SH000146000	TAMI 3 ( Munir Tower)
+SH000702000	Sharjah Tower
+SH000119000	Damas 63 Building
+SH000259000	Regency Tower 2
+SH007373000	Al Safa Building
+SH019079000	War 5 Building
+SH000997000	Sheikh Rashid Building
+SH000995000	Yellow Tower
+SH000529000	Mamzar Building
+SH021384000	Al Nahara Building
+SH014838000	Al Khaleej Plaza
+SH017229000	Tiger 4 Tower
+SH021393000	Al Suwaidi Al Nahda Tower
+SH018548000	Diamond Tower 1
+SH018246000	Falwa Sharjah tower
+SH000941000	Happy Homes
+SH021807000	Fahad Tower
+SH000387000	NOORA BUILDING
+SH022004000	Abdullah al Khayal Tower
+SH005021000	Al Nahda Tower
+SH001257000	Zubaidi BUilding Block A
+SH000131000	Hassa Building
+SH012764000	Golden Sands Tower
+SH021800000	Jabri Tower 2
+SH000155000	Ansar Mall Accomodation
+SH006973000	Ideal Tower
+SH024796000	AL FAISAL TOWER
+SH000232000	AL FAHIM TOWER
+SH000528000	Sheik Tarik Building
+SH019316000	Amjad 5 Building
+SH001688000	Hafeet Tower_3850
+SH022740000	WA Tower
+SH000118000	Al Mulla Building
+SH001820000	AL JAZEERI 15/ T15 building
+SH000389000	Al Nasir Tower 1
+SH021300000	Burj Al Mazrouei 1
+SH001251000	Lulu Tower
+SH000148000	Golden Crown Tower
+SH004344000	Al Mamzar Tower 2
+SH000380000	Faisal Tower 2
+SH000430000	Waleed Tower_3377
+SH001004000	Tiger 3
+SH015618000	Jamal Abdhul Nasir Building
+SH006972000	Gulf Pearl Tower
+SH000463000	Wilson Hospital Building
+SH002621000	Beach Tower 2
+SH021801000	Meadhad Rashid Tower
+SH004358000	AL HASSAN TOWER_1433
+SH000495000	Al Mamzar Plaza
+SH004357000	Al Bandary Towers A, B
+SH000437000	Gardens Tower
+SH000496000	Al Nayli 6
+SH000942000	Majestic Tower - Al Taawun Sharjah
+SH001002000	Al Saeed Building
+SH001003000	Al Aqroobi Building
+SH001156000	Al Maidan Residential Complex_3952
+SH002037000	Suha Tower
+SH003213000	Palm Tower 1
+SH007387000	Marwan Al Khan Building
+SH010545000	Dalma Tower
+SH014718000	Al Kawthar Tower
+SH017596000	Bin Saif Building
+SH017851000	Umm Al Qura Tower
+SH017922000	AL THURIAH BUILDING (Pearl Tower )
+SH019081000	Nasir Ahmed Ali Abdalla Alowais Building
+SH019422000	Future Tower 2
+SH019491000	Al Rashid Tower 3
+SH020257000	Waqf Al Qasimia University Tower
+SH022741000	Al Qabdah Building
+SH000167000	Hili Tower Block B
+SH000168000	HILI TOWER BLOCK A
+SH000435000	Crown Residence-SHJ
+SH000450000	Al Bawadi 1
+SH000477000	City Plaza Tower 6
+SH000478000	Al Kananah Tower
+SH000479000	The Residence 8 Building
+SH000488000	Tiger 1 tower
+SH000526000	Baker 4 Tower
+SH002909000	Garden Plaza Building
+SH003796000	Beach Tower 1
+SH005313000	RIVIERA TOWER _
+SH005403000	Al Wasl Tower
+SH006764000	Beeza Tower
+SH008460000	Al Khayal Plaza
+SH010608000	AAQ TOWER
+SH000502000	VENOUS BUILDING
+SH018424000	Al Rashid 2
+SH020517000	Al Dunis Building
+SH023796000	Sunset Tower
+SH025143000	Al Rukn Tower 02
+SH006675000	Al Qaid Building
+SH015383000	Laila Al Khan Building
+SH013970000	Al Bawazir Building
+SH000121000	Al Nahda Plaza
+SH000123000	Ahlam Building
+SH000124000	Susi Tower
+SH000126000	Moon Tower 1
+SH000288000	Juma Al Majid Building
+SH000386000	AL MAYA TOWER
+SH000487000	Tiger 3 Tower - Shj0325
+SH001244000	Al Maha Building
+SH001247000	Rizwan Tower
+SH001258000	DAMAS GOLD
+SH001264000	Lily Tower
+SH002666000	Al Nahda Continental
+SH002749000	Al Mansoor Tiger building
+SH002751000	Orchid Tower
+SH007353000	Al Saad Tower Residence
+SH014473000	Al Yarmook Tower C & D
+SH018397000	Al Rukan Building 1
+SH020253000	Al Muna Tower
+SH020256000	Gulf Oasis Tower
+SH020258000	Pearl Tower
+SH023789000	Sheikha Maryam Bint Al Ghanem Tower
+SH023790000	Shadow Tower
+SH023799000	Al Taawun Avenue
+SH026291000	TAMI 4 TOWER
+SH026962000	The Frame Tower
+SH000381000	tahira building
+SH000265000	AL KHAN 6
+SH009881000	Al daghaya tower
+SH000171000	sahara 5 tower
+SH001669000	 Al manal tower
+SH005016000	ANSAR BUILDING - BLOCK A & B
+SH020041000	DIAMOND TOWER 2
+SH003136000	AL YARMUK TOWER B
+SH001813000	Al Yarmook Tower A
+SH000382000	Al Sadeqha Tower B
+SH006970000	Al Wazir Building 1
+SH030022000	UM AL QUAIM BUILDING
+SH003789000	Al Ekhlas Tower
+SH000260000	Al Khazna Building
+SH000516000	Burj Al Mamzar
+SH000519000	Doha Tower
+SH000500000	Dream Tower
+SH023197000	Futur Tower 4
+SH024771000	Humaid Tower
+SH000996000	Rose Tower 1
+SH000517000	Sharjah - Al Saqer Building
+SH000399000	Sharjah Islamic Bank - Al Khan
+SH012032000	Al Jawar Tower A
+SH006763000	Al Qemah Tower-1
+SH015606000	Al Rashid 4 Tiger Building
+SH010610000	Invest Bank Residential Tower-Block A&B
+SH000461000	Al Nayli 5 - Shj0102
+SH005405000	Al Shamsi Building
+SH000448000	Bawadi 2 Building
+SH000509000	Lami Tower
+SH012241000	Victoria Building
+SH004302000	Nasir Al Shaiba 128.
+SH000154000	Al Baker Tower 3
+SH000138000	Al Wazir - Block A
+SH000140000	Al Nahda House 1
+SH000287000	Al Baraka Building
+SH027604000	TARYAM TOWER
+SH005023000	Dulf Tower
+SH022731000	Meera Tower
+SH000946000	SALEEM AL SAYEGH TOWER / BAIT AL KARAM
+SH000998000	Noor Al Sharjah Tower
+SH023671000	KPFI G+5P+18F Building Plot 248
+SH001250000	Juma Al Majid 500 Building
+SH000122000	Fairouz Building
+SH000522000	EWAN 2
+SH001001000	EMIRATES PALACE HOTEL SUITES
+SH023680000	DELTA TOWER
+SH028158000	Tiger 1 Building-SHJ
+SH011770000	EMESA TOWER SH011770000
+SH000273000	Al Habtoor Towers B Block
+SH002606000	Aryana Hotel
+SH000125000	Nasir Al Shaiba 128
+SH000116000	EI_NS_G_3584_NahdaIIBldg
+SH000524000	Al Nayli 5
+SH000390000	Abdullah Hussain Building
+SH000514000	ABDUL AZIZ MOHD MAJID EST MAMZAR1 TOWER
+SH000518000	MT9 Building
+SH001270000	Shkhaloloa Building
+SH000531000	Tiger 2 Tower
+SH000275000	Al Khan 5 - Tiger Building
+SH014674000	Al Salam Tower
+SH001013000	Tamkeen Building
+SH009882000	Al Roda Tower 2
+SH001274000	AL MAHA TOWER-BLOCK-B
+SH000159000	Al Shiba Tower Block A
+SH001268000	Al Taawun Tower
+SH000385000	Suroor 262 - Corniche Madina Building
+SH001266000	Al Zahra Building
+SH020269000	BARAKA1
+SH000445000	CITY TOWER SH000445000
+SH000436000	ETIHAD PLAZA
+SH017208000	HAJRIBUILDING
+SH001283000	Al Bawazir
+SH026757000	Falwa Sharjah tower SH026757000
+SH000137000	Al Naeem Tower
+SH021188000	Al malzam 1
+SH014023000	Al Fajar Tower
+SH021815000	Mg Tower 2
+SH000499000	Abraj tower
+SH029949000	Asak12
+SH003163000	Abdullah Al Harthi Building
+SH001263000	Midway Building
+SH018248000	Salem Ahmed Al Moosa Tower
+SH001814000	EI_NS_G_3717_Shayba129Twr
+SH001273000	AL MAHA TOWER-BLOCK-A
+SH000145000	Al Shoibi Tower
+SH006997000	Al Reem Residence Block A,B,C
+SH001197000	Msb 1 Building
+SH000263000	Al Hidaya Building
+SH002797000	Al Nahrain Building
+SH003790000	Al Wesba Building
+SH003257000	Sharjah Tower 555
+SH001007000	Al Dhahari Building
+SH001006000	Al Merasal Tower
+SH002932000	Maryam Al-Shamsi Building
+SH000501000	Rajhi Shaddi Allah Building
+SH000504000	Al Manazil Tower 1
+SH000400000	Al Narjes Building
+SH021392000	Al Siraj 1 Building
+SH019492000	Q Tower
+SH000465000	Al Andalus Building
+SH000467000	City Plaza 5
+SH021157000	Sms Tower
+SH000460000	Al Taawun Building
+SH000164000	Al Shaiba Building 167
+SH001943000	Loota Building
+SH001276000	Al Jazeri Building
+SH000384000	Oxford Building-258
+SH005022000	Liwan Tower
+SH000506000	Al Shiba Building Block C
+SH000507000	Al Shiba Building Block B
+SH000452000	Awqaf Building
+SH000449000	Zaharat Al Mamzar Building
+SH000002000	Al Safa Plaza Block A And B
+SH000432000	Al Srrin Building
+SH025213000	Malak Al Khan Building
+SH026408000	Aaa Tower
+SH001253000	Juma Al Majid 406
+SH002578000	Al Rund Tower
+SH001000000	Al Shahad Tower
+SH000454000	Al Yousuf Building
+SH000515000	Bin Sabt Building 6
+SH017065000	Dhahiri Tower
+SH000433000	SH000433000
+SH000455000	Sadiq-3 Building
+SH000485000	Zubaidi Taawun Building
+SH002750000	Al Nahda Tower Al Tayer Tower, Sharjah
+SH000127000	Al Reef Tower 2 Building Rooftop-Shj5004
+SH019792000	SH019792000
+SH000376000	SH000376000
+SH000151000	SH000151000
+SH000153000	SH000153000
+SH000447000	SH000447000
+SH001267000	SH001267000
+SH002038000	SH002038000
+SH000261000	SH000261000
+SH015042000	SH015042000
+SH009883000	SH009883000
+SH002752000	SH002752000
+SH000129000	SH000129000
+SH000133000	SH000133000
+SH000141000	SH000141000
+SH000166000	SH000166000
+SH000377000	SH000377000
+SH000379000	SH000379000
+SH000446000	SH000446000
+SH000503000	SH000503000
+SH000512000	SH000512000
+SH000947000	SH000947000
+SH001005000	SH001005000
+SH001248000	SH001248000
+SH001252000	SH001252000
+SH001256000	SH001256000
+SH009405000	SH009405000
+SH014101000	SH014101000
+SH014359000	SH014359000
+SH016794000	SH016794000
+SH018247000	SH018247000
+SH019490000	SH019490000
+SH023786000	SH023786000
+SH007383000	Al Raha Tower
+SH021821000	SH021821000
+SH000459000	Abu Dhabi Tower
+SH026187000	Al Amazoon Building Construction
+SH026464000	Damas tower
+SH026370000	Art tower
+SH023798000	The Gate Tower
+SH023690000	SH023690000
+SH000525000	SH000525000
+SH021304000	SH021304000
+SH022753000	SH022753000
+SH006673000	PLOT -775
+SH022749000	SH022749000
+SH000120000	MAF TOWER
+SH027595000	AHMED ALI MARZOUQ SAQER ALMAZROUEI
+SH000139000	SH000139000
+SH000144000	SH000144000
+SH001285000	SH001285000
+SH018964000	SHK SAQAR BIN RASHID ALQASSIMI
+SH000508000	SH000508000
+SH000510000	SH000510000
+SH020250000	MOHD ALI MARZOOQ ALI BINKAMIL AL SHAMSI
+SH023691000	SH023691000
+SH030598000	SH030598000
+SH025203000	MOHAMED ALI MARZOOK BIN KAMIL AL SHAMSI
+SH000274000	SH000274000
+SH000497000	SH000497000
+SH029947000	Al Dhaheri Tower
+SH026462000	SH026462000
+SH026461000	SH026461000
+SH023828000	SH023828000
+SH014787000	SH014787000
+SH001427000	SH001427000
+SH000462000	SH000462000
+SH000434000	SH000434000
+SH000456000	SH000456000
+SH000466000	SH000466000
+SH000451000	SH000451000
+SH000527000	SH000527000
+SH000102000	BABEL TOWER 2
+SH000185000	AL DANA TOWER
+SH000065000	AL KHAN TOWER B
+SH001037000	Al Yamama Tower
+SH000184000	RIVIERA TOWER
+SH000197000	Babel Tower
+SH000182000	Sara Tower
+SH001020000	Al Durrah Tower
+SH001858000	SH001858000
+SH007063000	BLDG 36 (Anwar Al Saadah)
+SH000816000	Al Nibaha 561
+SH000807000	Al Krshwany building, Al Qasimiah
+SH002923000	Flower Tower
+SH003039000	Al Khaya building
+SH001042000	Emirates Sail tower
+SH000673000	Maitha Tower 2
+SH007858000	Zwena Building
+SH000180000	Al Majaz - 2 Tower
+SH001030000	PALM TOWER 2
+SH002585000	Nisr Plaza 5
+SH000005000	Crystal Plaza Buildings A,B,C
+SH000007000	Al Reem Plaza
+SH001988000	Maisaloon 57 Building
+SH014586000	SH014586000
+SH000195000	AL MANARA Tower
+SH000062000	Abdul Aziz Mond Al Majid Towers Block A
+SH001841000	Zarath El Madain Tower
+SH007347000	Bin Dhaen Tower
+SH006441000	Al Zarka Hotel Apartments
+SH001332000	Al Buheira Building _3151
+SH001331000	Lagoon Tower_4747
+SH000256000	Zubaidi Tower A&B_3251
+SH002045000	Abdul Aziz Majid Building_3309
+SH007348000	Saha Tower_4773
+SH001027000	Wedyan Building
+SH000199000	Al Noor Tower
+SH000694000	AL QASSIMIYA TOWER
+SH021608000	Al Majaz Tower_4774
+SH023226000	Abdul Aziz Mond Al Majid Towers Block B
+SH008139000	Sheikh Moosa Building
+SH010718000	Al Qasimia Tower A,B,C
+SH019663000	AFAMIA TOWER1
+SH015154000	CG MALL AL MARZOOQI TOWERS
+SH001316000	AL HAMADI TOWER
+SH002850000	SH002850000
+SH005310000	Al Musalli Building
+SH001979000	Omran Plaza_3291 building
+SH000320000	Almasraf Sharjah Building
+SH002278000	Al Bakhit Tower
+SH021607000	Sultan al awais  Tower
+SH001008000	AL FARDAN TOWER 1
+SH002137000	Green House-1
+SH003157000	Al Sarkal Building
+SH000047000	Muhaira Building
+SH002526000	AL Khawther BUILDING 3
+SH003080000	Abdul Aziz Mohammed Majid Est Bldg
+SH000257000	Al Husn Tower
+SH025016000	Khalid Ghurair
+SH000804000	AL MABROOKA TOWER 1
+SH005469000	AL MABROOKA TOWER 2
+SH002584000	Ameer Bu Khamseen Tower
+SH001031000	Al Mawarid Tower
+SH002143000	Dhabian Tower
+SH002277000	Twin Tower A and B Block
+SH002276000	Al Manazil Al Arabi
+SH002250000	Sharjah - AL OMRAN B BLOCK
+SH000187000	Bukhatir Tower
+SH020561000	Bu Khamseen Tower 3
+SH001129000	DUBAI ISLAMIC BANK BUILDING – Block A & B (Residential )
+SH001434000	Ali Moosa Tower 1
+SH000262000	Canal Star Tower SH000262000
+SH000318000	MANAZIL TOWER 1
+SH002273000	Khalid Plaza
+SH002068000	Kaloti Building
+SH002052000	Abou Jemeza Building
+SH003061000	Residential Building - Plot 3084525
+SH024970000	BIN NASIR 64
+SH003837000	Hamdiya 1 Building
+SH000069000	Lotus Building
+SH000776000	Kuwaiti 2 Building
+SH001060000	Midfah Building
+SH001106000	Emirates Star Building
+SH001216000	Zahara tower
+SH004091000	Sama Tower 2
+SH001397000	DHL BUILDING
+SH009505000	Al Basher And Sons Building
+SH003836000	Al Kuwaiti Building
+SH002968000	Fateh Building
+SH000058000	Safiya Tower
+SH000277000	DANA PLAZA
+SH000425000	Ateek Tower 2
+SH000428000	White Tower
+SH000858000	Al-Qassimiyah Building 1
+SH001064000	Sun City Residence
+SH001130000	Al Itihad Tower
+SH001292000	Maitha Tower-1
+SH001982000	EI_NS_G_3579_QassimiaTwr
+SH004126000	Al Taryam Omran Building-SHJ
+SH011491000	Abdulaziz Al Mahatah Tower 2-ISH5094
+SH001827000	Dar Al Salam Building
+SH001648000	Tariq Tower (A&B)
+SH000041000	Al Safiya Building 1
+SH000064000	Al Midfa Building
+SH003088000	Shamsi Building
+SH003938000	SH003938000
+SH004143000	Al Dar Building
+SH000755000	AFRA MAJID AL OWAIS BUILDING
+SH001111000	Kojak Building
+SH001398000	AL FERASA TOWER
+SH000179000	LAMYA TOWER
+SH000050000	Samar Tower
+SH003055000	Kuwaiti Building
+SH007388000	Al Hamadi Building
+SH000181000	Al Salam Residence
+SH022763000	Bohaira Tower
+SH000200000	QUEEN TOWER
+SH000600000	Sheikha Naama Building Block A & B
+SH000793000	EI_NS_G_3580_MaysaloonGoldenTwr
+SH001344000	Saleh Bin Lahej Building - 40 Al Jabarti Street
+SH002190000	Otaiba Tower-SHJ
+SH003184000	Minna Building
+SH024893000	Al Afrah 3 Building
+SH005488000	Al Mira tower
+SH018573000	Rawan Tower
+SH022737000	BLUE TOWER -ISH5135
+SH001978000	Qasmiya tower
+SH007371000	Maya Tower
+SH003909000	 Madina supermarket building
+SH003242000	AL Hilal bank building
+SH000802000	Maraj tawer
+SH001986000	Qasmiya tower- 2
+SH020036000	Al Alkeem tower
+SH001218000	Mersa Tower
+SH001309000	Habtoor Tower
+SH007102000	Al Amira Residence
+SH002738000	Al Bathool Building
+SH001040000	Al Ghafli Building
+SH003069000	Rainbow Steak House Building
+SH002073000	Al Shamsi Building 4
+SH001025000	Al Swadi Building
+SH001829000	Sabri Building
+SH007089000	YASAT TOWER 2
+SH000250000	UBL Building _3192
+SH001336000	MALIK FAISAL NEW BUILDING
+SH016657000	MAKHWAI BUILDING
+SH002763000	ALI AL FERDAN BUILDING
+SH001377000	AL NAKHEEL TOWER
+SH001024000	AL MAJAZ GARDEN
+SH002139000	AL MAJAZ BUILDING
+SH002164000	SOUD AL SALEH BUILDING
+SH002964000	Al Istaqlal Building
+SH000698000	SALEM TOWER
+SH002172000	Park View Building
+SH000109000	Mohamed Jabir Almeherbi Building
+SH001337000	MALIK FAISAL OLD BUILDING
+SH022738000	Khawla Tower
+SH012767000	HUMZA AL KHATEEB TOWER
+SH002184000	Emirates Post - 7138
+SH007916000	Al Musalla Tower
+SH019398000	Al Falasi Building
+SH001329000	Al Fahad Tower
+SH015226000	AL ANSARI EXCHANGE BUILDING
+SH022764000	AFAMIA TOWER 2
+SH009504000	Kottakkal Building
+SH004110000	Sama Tower 1
+SH003784000	Nayli Tower_5953
+SH005253000	Al Zahraa Building_7176
+SH007518000	Al Manar Tower SH007518000
+SH006438000	NABBA BUILDING
+SH009873000	Cbd Building 2
+SH006562000	BURJ AL DIYAR
+SH003070000	Al-Rawasi Building
+SH000248000	Al Qasimia Plaza
+SH006419000	Al Khaleej Tower
+SH003065000	Bin Khadim Building
+SH001057000	City Tower 2 Building
+SH004065000	Sobh Building 5
+SH016606000	Al Nayeli 10 Building
+SH002065000	Al Majaz Pearl Tower
+SH002230000	Al Yasat Tower 1
+SH002282000	Burj Al Majaz-Ihsan Residence
+SH024573000	Tower 2020
+SH002082000	Al Marwa Tower
+SH002208000	Al Yasmin Tower
+SH001918000	Capital Tower
+SH002064000	Yusuf Lootah Building
+SH024974000	Malak Al Majaz 1
+SH002280000	Sharjah - Khalid Tower 1
+SH001687000	Belhasa Tower
+SH002035000	Palm Tower 3
+SH000202000	Huda Tower
+SH003947000	Al Rahma 2 Building
+SH004108000	Dar Al Aman Block A
+SH002395000	Durath Al Tawash Building
+SH007837000	Ahmad Shareef Building
+SH001877000	Al Guwair 2
+SH001860000	Al Khudira Building
+SH000655000	Hamdani Building
+SH007390000	Plaza Building Block B
+SH000571000	Sharjah 2 Building
+SH002048000	Mahmoud Abdul Rehman Building
+SH007108000	Souq Al Mutawa Building
+SH026500000	Victoria 1 Building
+SH001762000	Al Mubarak Center
+SH003937000	SH003937000
+SH015476000	Al Murjan Tower SH015476000
+SH013919000	Ali Al Qubaisi Building
+SH001387000	Zahra Tower
+SH009314000	Al Gurair Building
+SH000658000	Adnic  Panasonic Building
+SH003198000	Al Bazzi Building
+SH000196000	Al Midfa Tower
+SH000060000	Salem Faiq Ibrahim Building
+SH001046000	Al Moroj Building
+SH003363000	New Sharjah Tower
+SH007056000	Sheikh Khalid Building
+SH000024000	Al Majaz Tower 4774
+SH000059000	Al Wazzan A
+SH007489000	Rolla Tower Building
+SH000656000	Khateeb Building
+SH021622000	DIAMOND TOWER-2
+SH000094000	Buhaira oasis Tower
+SH002155000	ADANAN SAFIRINI BUILDING
+SH024569000	Bakhita SAEED Mubarak Jarwan Building
+SH000779000	City Tower 1
+SH000570000	Baghlaf Tower
+SH002239000	Ansari Tower
+SH004668000	AL FERASA TOWER SH004668000
+SH017266000	Ali Moosa Tower 2
+SH002286000	Al Yasmin Tower SH002286000
+SH002083000	Al Marwa Tower SH002083000
+SH002066000	Al Maha Tower - 14 Al Majaz
+SH001647000	Al Manara Building 2
+SH001822000	Al Majaz Tower  2
+SH024975000	Babel Tower SH024975000
+SH023312000	Zarath El Madain Tower SH023312000
+SH023232000	Buhairah Tower SH023232000
+SH021585000	Canal Star Tower
+SH017757000	Sultan al awais  Tower SH017757000
+SH002568000	AL DANA TOWER SH002568000
+SH001035000	Al Yamama Tower SH001035000
+SH000183000	Sara Tower SH000183000
+SH000097000	Thuraya Building
+SH002051000	Al Khawaja Building
+SH000051000	Samar Tower SH000051000
+SH002838000	Host Palace Hotel Apartments
+SH000226000	Al Hamudic Building
+SH023228000	Al Ghafli Building Tower A&B
+SH002656000	Al Bustan Building Rooftop-Shj2264
+SH000566000	Easa Saleh Al Gurg Tower SH000566000
+SH002268000	Al Tofeque Building
+SH004114000	Sultan Bin Khadim Building
+SH003893000	Al Tameemi Building
+SH001873000	Mutawa 1 Building
+SH000022000	Al Wazan B
+SH000203000	Ibtikar 5
+SH001041000	Al Bassam Tower
+SH001308000	Omran tower
+SH000056000	Al Mansour Building
+SH002097000	Saeed Mahmoud Taha Building
+SH001961000	Deyyar Building
+SH000254000	Bel Rasheed Building
+SH000697000	Corniche Plaza 2_4736
+SH001038000	EAGLE TOWER
+SH003067000	Rashid Al Ghazal Building
+SH001985000	Al Owaiz Building
+SH003908000	BIN OJAN TOWER
+SH002106000	Deyaar Building SH002106000
+SH000090000	Buhairah Tower
+SH001315000	Abdullah 3 Building
+SH013935000	Sarh Al Emarat Tower
+SH000188000	Safia Building Old
+SH002285000	Al Kaloti Tower_4754
+SH024557000	Al Fakhama Tower
+SH003035000	Tameem Building
+SH003066000	Al Hosni Building
+SH003089000	Mubarak Nayal Al Nuaimi Building
+SH003057000	Residential Building - Plot 3084677
+SH003052000	Al Hiraj Building
+SH002063000	Sharjah - Al Falasi Afra Tower
+SH020037000	Al Maisaloon 63 Building
+SH008951000	Al Mattar Tower
+SH000710000	Majid Building
+SH001383000	Alliad Building
+SH002092000	Loota Building SH002092000
+SH002174000	Al Shurooq Building
+SH002175000	Al Sharouq Building
+SH002171000	Malek Al Buhaira Building
+SH002107000	Al Yousaf Building Block A And B
+SH002240000	Diamond Plaza
+SH000042000	Bait Abdullah 2 Building
+SH002058000	Faraj Mohammed And Faraj Sons 1 Building
+SH002057000	Faraj Mohammed And Faraj Sons 2 Building
+SH019395000	Ibtikar Building 1
+SH002194000	Al Atlal Tower
+SH002275000	Al Jazair Twin Tower Glass Building
+SH002254000	Al Majas Tower 2
+SH002255000	Al Bana Plaza
+SH002271000	Nasser Al Shaikh Building
+SH002223000	Hana Plaza
+SH002226000	Zahrata Al Majaz Building
+SH002249000	Mohammed Abdullah Al Otaiba Building
+SH021163000	Samnan Tower
+SH002242000	Qasr Al Amal Building
+SH002244000	Al Buhairah Tower
+SH002241000	Qalqilia 5 Building
+SH021611000	Tia Tower
+SH005296000	Retaj Building
+SH000049000	Building Ghalayini
+SH000192000	Al Afrah 1 Building
+SH015503000	Al Afrah Building 2
+SH000189000	Wazeer Building
+SH000190000	Buhamra Tower
+SH002034000	Al Nama Building
+SH000054000	Al Qasid Supermarket Building
+SH000025000	Toufeeq Building
+SH000186000	Bul Bul Tower
+SH024736000	Alfa Al Wahda Building - Block A And B
+SH001032000	Al Majaz Building Block A & B
+SH000066000	Damas 1 Building
+SH000104000	Damas 2 Building
+SH000105000	Iraqi Building
+SH010189000	Dr Suad Building
+SH000396000	Al Kaitoob Building
+SH000040000	Bin Kamil Building
+SH000039000	Al Ghanem Building
+SH019962000	Elite Al Safouh Building
+SH000204000	Burj Muscat Building
+SH000201000	Jawar Ali Building
+SH000413000	Q1 Building
+SH017105000	Al Hashimi Building
+SH001298000	Jbc Building
+SH020612000	Al Hameli 1 Building
+SH001950000	Residential Building - Plot 3019100
+SH001975000	Al Jeaidi Building
+SH001269000	Al Qasimia Building
+SH001953000	Qalqilia 1 Building
+SH000096000	Hamdan Building
+SH001967000	Yaseen Building
+SH020614000	Loutas tower
+SH002658000	SH002658000
+SH001437000	SH001437000
+SH001995000	SH001995000
+SH000790000	SH000790000
+SH001302000	SH001302000
+SH001386000	SH001386000
+SH002976000	SH002976000
+SH022761000	SH022761000
+SH000110000	SH000110000
+SH001319000	SH001319000
+SH000870000	SH000870000
+SH001234000	SH001234000
+SH001300000	SH001300000
+SH001311000	SH001311000
+SH000707000	SH000707000
+SH002527000	SH002527000
+SH000861000	SH000861000
+SH007409000	SH007409000
+SH000194000	SH000194000
+SH000241000	SH000241000
+SH000412000	SH000412000
+SH000708000	SH000708000
+SH000785000	SH000785000
+SH000864000	SH000864000
+SH000955000	SH000955000
+SH000959000	SH000959000
+SH001096000	SH001096000
+SH001116000	SH001116000
+SH001122000	SH001122000
+SH001158000	SH001158000
+SH001222000	SH001222000
+SH001227000	SH001227000
+SH001229000	SH001229000
+SH001265000	SH001265000
+SH001271000	SH001271000
+SH001272000	SH001272000
+SH001278000	SH001278000
+SH001286000	SH001286000
+SH001289000	SH001289000
+SH001380000	SH001380000
+SH001389000	SH001389000
+SH001821000	SH001821000
+SH001834000	SH001834000
+SH001880000	SH001880000
+SH001947000	SH001947000
+SH002046000	SH002046000
+SH002061000	SH002061000
+SH002067000	SH002067000
+SH002165000	SH002165000
+SH002224000	SH002224000
+SH002234000	SH002234000
+SH002237000	SH002237000
+SH002238000	SH002238000
+SH002251000	SH002251000
+SH002252000	SH002252000
+SH002257000	SH002257000
+SH002270000	SH002270000
+SH002279000	SH002279000
+SH002295000	SH002295000
+SH002417000	SH002417000
+SH002433000	SH002433000
+SH002865000	SH002865000
+SH002972000	SH002972000
+SH002974000	SH002974000
+SH003037000	SH003037000
+SH003051000	SH003051000
+SH003076000	SH003076000
+SH003083000	SH003083000
+SH003217000	SH003217000
+SH003891000	SH003891000
+SH004059000	SH004059000
+SH004070000	SH004070000
+SH004071000	SH004071000
+SH004082000	SH004082000
+SH004092000	SH004092000
+SH004095000	SH004095000
+SH005402000	SH005402000
+SH006950000	SH006950000
+SH007010000	SH007010000
+SH007100000	SH007100000
+SH010714000	SH010714000
+SH010716000	SH010716000
+SH012736000	SH012736000
+SH013905000	SH013905000
+SH018926000	SH018926000
+SH020556000	SH020556000
+SH021763000	SH021763000
+SH025218000	SH025218000
+SH000603000	Andalus Complex Building - Block A
+SH002997000	Rashid Bin Saqar Building
+SH002989000	Al Khayal Building
+SH002988000	Mustafa Building
+SH003839000	Al Wahda Tower
+SH003838000	Bilal Building
+SH003813000	Sheri Building
+SH003135000	Sheyara Buildng
+SH003910000	Inam Building
+SH003911000	Sharjah Studio Building
+SH003933000	Building War 4
+SH006630000	Latifa Tower SH006630000
+SH000057000	Mubarak Al Hasawi Block-B
+SH004125000	Sheikh Saqar Building
+SH003210000	Al Nuaimi Tower B
+SH003194000	Al Saud Building
+SH003798000	Yaseen Habib Mustafa Building
+SH003167000	Al Sharif Building
+SH002966000	Al Ali House 3 Building
+SH003906000	Al Ojan Qubaisi Building
+SH002994000	Sultan Tarar Kuwati Building
+SH019617000	Zahiya Tower
+SH002074000	Al Shamsi Building 3
+SH003195000	Al Salama Building
+SH002260000	Saeed Al Shamsi Building
+SH000245000	Al Zarouni Building
+SH000088000	CANAL BUILDING
+SH027417000	Al Manzil Tower
+SH000575000	Easa Saleh Al Gurg Tower
+SH002146000	East Tower
+SH004491000	SH004491000
+SH024976000	Park Tower
+SH004094000	Wada Al Rowdan Building B
+SH002246000	Sayegh Tower
+SH002173000	Gargash Building
+SH020615000	Al Husn Tower 2
+SH002281000	Sharjah - Khalid Tower 2
+SH014152000	Shan Ul Hareer Building
+SH000106000	Al Maqam Building
+SH001373000	Al Jouri Building
+SH000021000	SH000021000
+SH000249000	SH000249000
+SH001281000	SH001281000
+SH001826000	SH001826000
+SH002235000	SH002235000
+SH002562000	SH002562000
+SH002969000	SH002969000
+SH002973000	SH002973000
+SH003060000	SH003060000
+SH003899000	SH003899000
+SH004072000	SH004072000
+SH004922000	SH004922000
+SH006782000	SH006782000
+SH006810000	SH006810000
+SH007391000	SH007391000
+SH021236000	SH021236000
+SH027587000	SH027587000
+SH001900000	SH001900000
+SH001290000	SH001290000
+SH000068000	SH000068000
+SH000027000	SH000027000
+SH000029000	SH000029000
+SH000867000	SH000867000
+SH000818000	SH000818000
+SH000664000	SH000664000
+SH001946000	SH001946000
+SH019964000	YOUNIS ABDELAZIZ ABDELRAHIM AL NIMR
+SH003193000	SH003193000
+SH003199000	SH003199000
+SH003943000	SH003943000
+SH001310000	Qaliya 2
+SH001581000	SH001581000
+SH002263000	SH002263000
+SH024568000	SH024568000
+SH002261000	SH002261000
+SH001157000	SH001157000
+SH000686000	AL MANAR TOWER
+SH000715000	AL RAWABI BUILDING 3
+SH000717000	Ajman Twin Tower A
+SH000718000	Al Shorafa Complex
+SH000721000	Sky Tower Ajman
+SH000723000	ENBD AJMAN TOWER-IAJ5827
+SH000752000	SH000752000
+SH000754000	Al Nayeli 11
+SH000758000	Al Nayeli 12
+SH000759000	SH000759000
+SH000761000	SH000761000
+SH000762000	City Side Tower
+SH000766000	SH000766000
+SH000842000	Al Jawaher Building
+SH000876000	SH000876000
+SH000886000	AL TELAL BUILDING
+SH000896000	SH000896000
+SH000914000	AL BUMHAIR TOWERS-AJM-0912
+SH001069000	SH001069000
+SH001070000	SH001070000
+SH001074000	SH001074000
+SH001076000	Rashideya Tower B3
+SH001084000	Rashideya Tower A1
+SH001086000	Rashideya Tower B2
+SH001087000	Rashideya Tower B4
+SH001088000	Rashideya Tower B5
+SH001089000	Rashideya Tower A2
+SH001090000	Rashideya Tower A3
+SH001091000	Rashideya Tower B7
+SH001092000	Rashideya Tower B6
+SH001093000	Rashideya Tower B1
+SH001094000	Rashideya Tower B8
+SH001168000	SH001168000
+SH001348000	Al Khor Tower A0
+SH001349000	Al Khor Tower A1
+SH001350000	Al Khor Tower A2
+SH001351000	Al Khor Tower A3
+SH001352000	Al Khor Tower A4
+SH001353000	Al Khor Tower A5
+SH001354000	Al Khor Tower A6
+SH001355000	Al Khor Tower A7
+SH001356000	Al Khor Tower A8
+SH001357000	Al Khor Tower B1
+SH001358000	Al Khor Tower B2
+SH001359000	Al Khor Tower B3
+SH001360000	Al Khor Tower B4
+SH001361000	Al Khor Tower B7
+SH001362000	Al Khor Tower B6
+SH001363000	Al Khor Tower B5
+SH001441000	SH001441000
+SH001446000	DEYAAR 1599 BUILDING
+SH001452000	Al Ghumlasi Building
+SH001457000	Holiday Tower
+SH001550000	SH001550000
+SH001583000	City Towers C2
+SH001654000	SH001654000
+SH001655000	SH001655000
+SH001675000	SH001675000
+SH001763000	SH001763000
+SH001785000	Al Nuaimya B4
+SH001787000	Al Nuaimya B9
+SH001788000	Al Nuaimya B5
+SH001789000	Al Nuaimya B7
+SH001790000	Al Nuaimya A6
+SH001791000	Al Nuaimya B6
+SH001792000	AL Nuaimya Towers A4
+SH001793000	Al Nuaimya B3
+SH001794000	Al Nuaimya B2
+SH001795000	Al Nuaimya Towers A2
+SH001796000	Al Nuaimya B1
+SH001809000	SH001809000
+SH001864000	Maliky Building A
+SH002002000	SHK ABDULLAH ABRAQ BUILDING-5573
+SH002339000	ABAYALAND BUILDING
+SH002345000	Ahamed Hassan Al Alayi Building
+SH002707000	SH002707000
+SH002708000	Refa 1 Building
+SH002720000	SH002720000
+SH002881000	Wafi Plaza
+SH003004000	Prestige 1
+SH003922000	SH003922000
+SH004340000	Orient Tower
+SH004650000	Al Rawabi 1_5472
+SH004651000	Al Andalous 3
+SH004652000	R HOLDING_3689
+SH004984000	SH004984000
+SH005078000	Falcon Tower A2
+SH005079000	Falcon Tower A3
+SH005080000	Falcon Tower A4
+SH005081000	Falcon Tower A5
+SH005101000	AL MANAMA CITY MART BUILDING_5972
+SH005105000	SH005105000
+SH005527000	GARDEN CITY TOWER M2
+SH005528000	GARDEN CITY TOWER A1
+SH005529000	GARDEN CITY TOWER A4
+SH005530000	GARDEN CITY TOWER A6
+SH005531000	GARDEN CITY TOWER M3
+SH005633000	Al Nuaimya Tower A3
+SH005634000	Al Nuaimya B8
+SH005635000	Al Nuaimya A5
+SH005665000	AJMAN GATE TOWER
+SH006063000	Al Jahra Building /Ajman medical center_5963
+SH006433000	Ajman Twin Tower B
+SH006548000	AL Nuaimya Towers A1
+SH006560000	Andalusia Residency Tower
+SH006588000	Mohamed Hussain Al Shahali Building
+SH006793000	Sawan Towr 2
+SH006822000	HORIZON TOWER BLOCK A
+SH006823000	Horizon Tower C
+SH006825000	Horizon Tower B
+SH007054000	Jasim 1
+SH007562000	AL MUHAIRI TOWER
+SH007618000	Falcon Tower A1
+SH007619000	Falcon Tower A6
+SH007620000	Falcon Tower A7
+SH008188000	SH008188000
+SH008189000	SH008189000
+SH008190000	Al Jurf Complex Building B4
+SH008191000	SH008191000
+SH008192000	SH008192000
+SH008193000	SH008193000
+SH008194000	SH008194000
+SH008205000	AL ETHIHAD TOWER-AJM0925
+SH008206000	Fazan Tower
+SH008211000	Al Dewan Buildings Block A
+SH008213000	Al Dewan Buildings Block C
+SH008225000	Royal Palace Furniture Industries LLC
+SH008877000	Waqf Al Khair Building
+SH009235000	Fathima Khalifa T41 Building
+SH009395000	SH009395000
+SH009549000	Andalous Tower 1
+SH009566000	Makki Building
+SH009569000	Al Sawan Tower
+SH009782000	EXPO Tower,
+SH009839000	AHMED BUILDING
+SH009992000	Lulu Saathi Building
+SH010216000	SH010216000
+SH010614000	AL KANZ BUILDING
+SH011042000	SH011042000
+SH011531000	Al Waha Building
+SH011935000	SH011935000
+SH011943000	SH011943000
+SH011947000	SH011947000
+SH011981000	Marium Building
+SH011988000	AL GHADEER 1 BUILDING
+SH012110000	Lubna Building
+SH012264000	SH012264000
+SH012800000	SH012800000
+SH013623000	Ajman One Tower A01
+SH013624000	Ajman One Tower A02
+SH013625000	Ajman One Tower A03
+SH013626000	Ajman One Tower A04
+SH013627000	Ajman One Tower A05
+SH013628000	Ajman One Tower A12
+SH013629000	Ajman One Tower A06
+SH013630000	Ajman One Tower A11
+SH013632000	Ajman One Tower A08
+SH013633000	Ajman One Tower A07
+SH013634000	Ajman One Tower A10
+SH013942000	AL MURAD TOWER
+SH014007000	Ajman One Tower A09
+SH014500000	Pearl Tower B1
+SH014501000	Pearl Tower B3
+SH014502000	Pearl Tower A1
+SH014503000	Pearl Tower A2
+SH014683000	Al Nafura 2 Building
+SH014969000	Prestige 08
+SH015033000	Al Turath Building
+SH015179000	Andalous 4
+SH015184000	AL BUSTAN TOWER
+SH015418000	Emirates National School Accomodation Block A - E
+SH015561000	Al Rihab Building
+SH015672000	SH015672000
+SH016052000	City Tower C1
+SH016121000	Pearl Tower B4
+SH016122000	Pearl Tower B5
+SH016123000	SH016123000
+SH016125000	Pearl Tower A3
+SH016126000	Pearl Tower A4
+SH016127000	Pearl Tower A5
+SH016131000	Grand Mall and Residence
+SH016159000	D02 - Lilies tower
+SH016160000	D01 - Lavender tower
+SH016161000	Majestic Towers C3
+SH016164000	B05 - Paradise Lakes
+SH016165000	B09 - Paradise Lakes
+SH016199000	Ajman 6 Residence
+SH016391000	SH016391000
+SH016697000	ITIHAD TOWER - BLOCK A
+SH017120000	Nazir Plaza Block A - B
+SH017567000	City Towers A1
+SH017568000	Al Nuamiya Tower C
+SH017628000	BW-4283
+SH017738000	Lake tower C4
+SH017875000	Al Jurf Complex B28
+SH017876000	Al Jurf Complex B27
+SH017877000	Al Jurf Complex B23
+SH017878000	SH017878000
+SH017879000	SH017879000
+SH017880000	Al Jurf Complex B26
+SH017881000	Jurf Complex Building  B-19
+SH017882000	Jurf Complex Building B-20
+SH017883000	SH017883000
+SH017884000	Al Jurf Complex B22
+SH018155000	Asyad Tower_10195
+SH018347000	AL BAHAR 1 BUILDING
+SH018432000	Metro 1 Building
+SH018597000	B06 - Paradise Lakes
+SH018599000	C02 - Majestic Towers
+SH018633000	Al Anwar Tower - Ajman
+SH019011000	Yasmeen Towers Block B
+SH019014000	Yasmeen Towers Block A
+SH019015000	Al Shahba Building D
+SH019016000	Al Shahba Building B
+SH019017000	Al Shahba Building C
+SH019018000	Al Shahba Building A
+SH019141000	Samha Plaza
+SH019218000	Qurtoba Tower
+SH019355000	Orient Tower A1, A2, B, C
+SH019531000	AL HARAMAIN BUILDING-4
+SH019558000	SH019558000
+SH019559000	Al Muhairi Tower 1
+SH019907000	Crystal 2 Building
+SH019910000	Al Khaled Tower
+SH019912000	Al Aufouq Tower-AJM0693
+SH020004000	SH020004000
+SH020006000	CONQUEROR TOWER-AJM0983
+SH020156000	Gold Crest Dreams Tower
+SH020318000	ABU DHABI TOWER - UAQ
+SH020383000	Al Saleem Tower-AJM0972
+SH020554000	SH020554000
+SH020742000	Ajman Corniche Residences Tower 1,2,3,4,6,7
+SH020800000	AL KARAK TOWER
+SH020849000	Burj Al Madina Tower
+SH020921000	City Towers B - 3
+SH021054000	Prestige Tower-AJM0911
+SH021093000	Al Romaithi Building
+SH021132000	Al Mina Building
+SH021176000	Central Plaza
+SH021204000	SH021204000
+SH021211000	OASIS TOWER 2
+SH021813000	C01 - Fortune Residency
+SH021873000	OASIS TOWER 1
+SH021917000	Nasser Budoor Building
+SH022393000	Al Muhairi Tower 1 SH022393000
+SH022394000	SH022394000
+SH022395000	Makkah real estates
+SH022397000	AL KHOR TOWER C
+SH022403000	SH022403000
+SH022450000	Al Rumeilah 1 – B, C
+SH022451000	Metro 3 Building
+SH022452000	Metro 2 Building
+SH022460000	C08 - Goldcrest Dreams
+SH022516000	SMART TOWER 1 AL AAMRA
+SH023076000	Em Khaled Tower 1
+SH023551000	SH023551000
+SH023553000	AL NAJAH TOWER BLOCK A and B
+SH023563000	Rital & Rinad Tower -AJM0976
+SH023564000	Tech Tower
+SH023697000	AL SHAMKHA TOWER
+SH023782000	SH023782000
+SH023815000	Al Saada Tower
+SH023817000	AL MOWAIJI BUILDING
+SH023900000	SH023900000
+SH023908000	Al Shorouq Tower - Block A
+SH024328000	AL Nuamiya Building-AJM6001
+SH024347000	Al Ihsan Tower
+SH024360000	Ajman Clock Tower
+SH024365000	Gulfa Towers A & B
+SH024370000	SH024370000
+SH024449000	Trim Tower Ajman
+SH024562000	KINGSTONE TOWER 1
+SH024684000	SH024684000
+SH024927000	MANAZIL MT 10 TOWER
+SH024935000	Al Jody Tower 3
+SH025212000	SH025212000
+SH025214000	AMAN COMPLEX 3
+SH025849000	Union Coop Umm Al Quwain
+SH026178000	BW-253896
+SH027384000	SH027384000
+SH027585000	SH027585000
+SH027762000	NASSER RASHED MAJID LOOTAH
+SH029017000	Largo Tower
+SH029088000	BW-317368
+SH029896000	SRS Tower
+SH031069000	Al Marjan 1
+SH002905000	SH002905000
+SH009562000	SH009562000
+SH001679000	SH001679000
+SH011941000	SH011941000
+SH011942000	SH011942000
+SH018216000	SH018216000
+SH027794000	SH027794000
+SH001580000	SH001580000
+SH000728000	SH000728000
+SH001519000	SH001519000
+SH028146000	SH028146000
+SH001544000	SH001544000
+SH028972000	SH028972000
+SH030914000	SH030914000
+SH027381000	SH027381000
+SH029170000	SH029170000
+SH002871000	SH002871000
+SH023506000	SH023506000
+SH025892000	SH025892000
+SH026621000	SH026621000
+SH027649000	SH027649000
+SH030079000	SH030079000
+SH030551000	SH030551000
+SH030683000	SH030683000
+SH030685000	SH030685000
+SH025891000	SH025891000
+SH025039000	SH025039000
+SH026937000	SH026937000
+SH025121000	SH025121000
+SH031446000	SH031446000
+SH030003000	SH030003000
+SH030675000	SH030675000
+SH024922000	SH024922000
+SH025931000	SH025931000
+SH031147000	SH031147000
+SH025924000	SH025924000
+SH025925000	SH025925000
+SH031474000	SH031474000
+SH029651000	SH029651000
+SH030243000	SH030243000
+SH031447000	SH031447000
+SH027991000	SH027991000
+SH023839000	SH023839000
+SH025907000	SH025907000
+SH012989000	Wahib Salim Building
+SH002541000	MOBILE BUILDING
+SH005218000	Al Qasar Building
+SH008464000	DARWISH BUILDING - BLOCK B
+SH000362000	Arjamandi Bldg
+SH002580000	Yasmin 1
+SH019037000	Building 3835
+SH002560000	Al Bayan Building
+SH000317000	Cobra Building
+SH004969000	Tiger Building
+SH008775000	ON THE WOOD
+SH001629000	Al Tazar Cafe bldg
+SH001646000	ABOU JAMEZA BLDG-2
+SH002581000	YASMIN TOWER 2
+SH003601000	SHAIKH ABDULLAH BUILDING
+SH007795000	Abr Al Mutawasith Building
+SH008780000	Al Omran Building SH008780000
+SH009113000	NATIONAL PAINTS BUILDING A
+SH004964000	SH004964000
+SH001786000	AL SHUHEEN PLAZA
+SH019637000	BIN TARYAM 3
+SH025813000	Al Mamsha RD3
+SH025811000	Al Mamsha SN3
+SH025810000	Al Mamsha SN4
+SH025822000	Al Mamsha SS2
+SH025808000	Al Mamsha SS3
+SH025807000	Al Mamsha SS4
+SH025812000	Al Mamsha SS5
+SH025814000	Al Mamsha SN3 SH025814000
+SH025818000	Al Mamsha RD3 SH025818000
+SH025815000	Al Mamsha SW2
+SH025809000	Al Mamsha SS4 SH025807000
+SH025820000	Al Mamsha SS10
+SH025805000	Al Mamsha SS11
+SH025806000	Al Mamsha SS12
+SH009114000	NATIONAL PAINTS BUILDING B
+SH017864000	ASAS Building
+SH021803000	MIHTAB TOWERS BLOCK( A,B,C)
+SH003086000	KARANI 2 building
+SH004342000	Sharjah - Al Jazairi Towers
+SH009856000	Al Adiyat Building
+SH020538000	Building 5136
+SH011132000	Sheikha Alia Building
+SH020993000	Al Nayeli-16-SHJ0575
+SH020994000	Al Nayeli-17-SHJ0575
+SH021235000	Al Saud Building Block A & B
+SH022423000	M11 Building
+SH026354000	Muweileh Community Building 7
+SH026355000	Muweileh Community Building 8
+SH026356000	Muweileh Community Building 5
+SH026357000	Muweileh Community Building 6
+SH026359000	Muweileh Community Building 3
+SH026360000	Muweileh Community Building 4
+SH026361000	Muweileh Community Building 1
+SH026362000	Muweileh Community Building 2
+`;
+
+/* ---------- RAK (RA) ---------- */
+const DATA_RAK = `
+RA001764000	Julphar Office Tower
+RA000688000	ADIB Building
+RA001255000	Al Salhiya Tower
+RA001515000	UNION TOWER
+RA001907000	UNION TOWER
+RA000444000	ARKAN PROPERTIES BUILDING
+RA000128000	PLAZA TOWER 2
+RA000686000	Al Zaabi Building
+RA002316000	Al Hudeibah Building
+RA001678000	RAK Tower
+RA002921000	Al Mira Towers
+RA000100000	Al Hamra - Marina Apartments A
+RA000097000	Al Hamra - marina Apartments B
+RA000099000	Al Hamra - marina Apartments D
+RA000101000	Al Hamra - Marina Apartments E
+RA000102000	Al Hamra - Marina Apartments F
+RA000103000	Al Hamra - Marina Apartments G
+RA000104000	Al Hamra - Marina Apartments H
+RA000134000	COURNISH AL KAWASEM (FES – 16308)- Al Jazeera Tower
+RA003932000	Concord 5
+RA000155000	ALKHATRI BUILDING
+RA001776000	Emirates Industrial Tower/Al Qurm Tower
+RA000667000	Al KHUZAM TOWER
+RA000098000	Al Hamra - marina Apartments C
+RA001265000	Royal Breeze Building 3
+RA001266000	Royal Breeze Building 4
+RA001263000	Al Hamra Royal Breeze Building 1
+RA003295000	White House A
+RA002961000	White House B
+RA001267000	Royal Breeze 5
+RA001264000	Royal Breeze 2
+RA000183000	Julphar Residential Tower - RAK
+RA001681000	FGB BANK building
+RA002515000	Pacific Towers - Block A - D
+RA000178000	SHEIK ZAYED - EXPO
+RA000238000	Salmeen Building
+RA000335000	SALHEA TOWER - BLOCK A & B
+RA000124000	DANA 3 Building _10176
+RA000159000	CREEK PLAZA
+RA000123000	AL DANA BUILDING_10205
+RA000122000	AL DANA 1 BUILDING
+RA000125000	Sheikh Jamal Bin Saqer Al Qassimi Building
+RA000071000	AL JAWAHRA BUILDING BLOCK B
+RA000072000	AL JAWAHRA BUILDING BLOCK A
+RA002592000	Dahan Residential Building
+RA003748000	Al Naeem Tower 5
+RA000343000	Al Manar Building
+RA000222000	Al Safa Building 1
+RA000277000	Al Shima Building
+RA001688000	Al Taameer 3 Building
+RA000304000	Faisal Building
+RA000248000	Shaikh Sultan Building
+RA000204000	Sharkiya Building
+RA000221000	Welcare Medical Center
+RA000599000	Abdullah Green Building
+RA002940000	Muhammad Ruqait  Building
+RA000224000	Jisr 2  Hayat Plaza 2
+RA000252000	PLAZA TOWER 1
+RA000142000	SONY BUILDING
+RA000130000	COURNISH AL KAWASEM (FES – 16310)- NS Tower
+RA003680000	MITHAQ
+RA001420000	RA001420000
+RA000129000	PLAZA TOWER 3
+RA003097000	Al Ansari Building (Local Name)
+RA000131000	ABJAR TOWER
+RA002827000	UNISTATE BUILDING A3
+RA000214000	SH.ABDUL AZIZ BLDG
+RA000156000	UNION BANK BLDG
+RA000590000	AHMED ESA AL NAEEM BUILDING
+RA000257000	CONCORD BLDG
+RA000116000	RANTA BLDG
+RA000239000	SH.SULTAN BLDG-1
+RA000145000	AL HOLY BLDG.
+RA003857000	RA003857000
+RA004024000	RA004024000
+RA003955000	RA003955000
+RA000113000	MOH BLDG
+RA003559000	RA003559000
+RA003800000	RA003800000
+RA000314000	Blue whale
+RA000597000	RA000597000
+RA000249000	SAIF ALKHATHRI BLDG
+RA004047000	RA004047000
+RA000197000	Sami Towfiq Building
+RA003746000	Concord 5 behind Lulu
+RA000117000	RA000117000
+RA001343000	RA001343000
+RA003724000	RA003724000
+RA003607000	RA003607000
+RA003712000	RA003712000
+RA000525000	RA000525000
+RA003878000	RA003878000
+RA003948000	RA003948000
+RA003484000	RA003484000
+RA000216000	RA000216000
+RA003952000	RA003952000
+RA004012000	RA004012000
+RA003988000	RA003988000
+RA003972000	RA003972000
+RA003185000	RA003185000
+RA003843000	RA003843000
+`;
+
+/* ---------- EAST COAST (EC) ---------- */
+const DATA_EASTCOAST = `
+EC002117000	Al Hilal City - 42
+EC000133000	B43 Cordoba Building
+EC001659000	Akron Residence Building B09
+EC003409000	Lamara Real Estate Building B-10
+EC000897000	Al Hilal City - 30
+EC002149000	Al Hilal City - 29
+EC002171000	Jamal Salah Mohamed Bin Lahej Building (B18)
+EC002342000	Sky Line Real Estate B19
+EC002118000	Sky Line Real Estate B14
+EC003355000	Al Sharia Building B02
+EC002834000	B04 Dar Jasem Building
+EC003380000	Al Hilal City - 6
+EC002083000	Al Hilal City - 15
+EC002420000	B32 Aadel Building
+EC002407000	Al Hilal City - 34
+EC000132000	Al Khaily Building B35
+EC000894000	Saif Salami Building B05
+EC000895000	Al Hilal City - 12 (Al Zoudi Building 12 - Hilal City)
+EC001665000	Al Hilal City B - 44
+EC000021000	Fujairah Tower_4542
+EC002468000	Building B01 Al Hilal City
+EC002243000	Al Hilal City B - 20
+EC002421000	Building B31 Al Hilal City Fujairah
+EC001661000	Residential Building B45 - Hilal City
+EC003228000	Residential Building B46 - Hilal City
+EC000134000	Al Hilal City - 21
+EC003108000	Al Hilal City - 28
+EC001489000	Nama Tower - Fujairah City Center - 2
+EC000012000	AL GHORFA TOWER
+EC000221000	TWIN TOWER C
+EC000222000	Twin Tower Block B
+EC000020000	AL SAFAD BUILDING
+EC001891000	Captin Mousa Building (MUC Building)
+EC003083000	AL AFARI BUILDING - Fujairah City Center - 4
+EC001495000	AL QALAA building_8256
+EC000019000	CBI BUILDING
+EC002906000	Al Mudhannab Tower Tower G 27
+EC002768000	P-32 Building
+EC000245000	Fujairah City Center - 14_Building 1
+EC000246000	Building 2
+EC000015000	FALEH building
+EC000034000	Farooj Al Wadi Building
+EC000066000	Fujairah Real Estate BUILDING#4
+EC000205000	KHALFAN AL RIMESI BUILDING
+EC000203000	RAGHABANI BUILDING
+EC000073000	Rasheed Saeed Sons Building
+EC000192000	Al Mattar Bldg
+EC002953000	Mubarak Building
+EC002709000	Al Kaabi Building
+EC000017000	SULAIMAN BUILDING
+EC000076000	Al Rayan Building
+EC000013000	CALIFORINA Tower
+EC002954000	Aldar Building
+EC000093000	Damas Building
+EC003125000	Nassir Saeed Abdullah Aamir Al Nuaimi Building
+EC003887000	Twin Tower - Fujairah
+EC000211000	Humaid Ali Alyammahi Building
+EC002404000	Al Hilal City B - 50
+EC003614000	Al Hilal City - B40 Building
+EC001501000	Lootah Tower
+EC000256000	Building 13
+EC001758000	Al Hayl Building Corniche
+EC003471000	Al Hilal City - 24
+EC000255000	Building 12
+EC000258000	Building 15
+EC001493000	ADIB BANK BUILDING
+EC000016000	ADCB BANK UNB BUILDING
+EC002471000	OBAIDI BUILDING
+EC000082000	FUJAIRAH CHARITY ASSOCIATION BUILDING
+EC000088000	DAMAS AL QUALAH
+EC000253000	Fujairah City Center - 21
+EC000063000	Al Jassim 2
+EC002717000	Fujairah Welfare Association
+EC000843000	Hassan Juma Building - Rooftop-Kfn1052
+EC002972000	Nasir Khamas Building  National Bank Of Uaq
+EC000032000	Rostamania Tower 2
+EC000056000	Saif Bin Sultan Building
+EC000055000	Ryama Building
+EC002377000	Residential Building 21- 24- B50 - Hilal City
+EC000252000	Fujairah City Center - 20_Building 9
+EC000018000	Al Zaroni Building
+EC000075000	Dr Ibrahim Saad Building
+EC000251000	Fujairah City Center - 19_Building 8
+EC000086000	MASHREQ BUILDING FUJAIRAH
+EC000061000	Al Rawdha Building
+EC000250000	Fujairah City Center -17_Building 7
+EC002235000	Al Khaily Building B36 Al Hilal City Fujairah
+EC002332000	Al Raqbani Building B06 - Al Hilal City
+EC003396000	Al Sharia Building B03 Fujairah - Hilal City
+EC000254000	Fujairah City Center - 22
+EC000140000	Liberty Building
+EC000248000	Fujairah City Centre_16_Building 5
+EC000249000	Fujairah City Center - 18_Building 6
+EC001622000	Rostamania Tower 1
+EC003412000	Al Bidya Building_8258
+EC000247000	Fujairah Real Estate BUILDING#3
+EC002966000	EC002966000
+EC003870000	EC003870000
+EC000257000	Building 14
+EC001621000	Rostamania Tower 3
+EC000259000	Building 16
+EC004631000	EC004631000
+EC000217000	EC000217000
+EC000008000	OLD ADCB BLDG
+EC000181000	EC000181000
+EC000208000	EC000208000
+EC000210000	EC000210000
+EC000007000	EC000007000
+`;
+
+/* ============================================================
+   PARSE ALL REGIONS INTO ONE MAP
+   ============================================================ */
+const FNE_MAP = new Map();
+
+const REGION_META = {
+  AU: { label: 'Abu Dhabi', short: 'AUH', cls: 'region-auh' },
+  AL: { label: 'Abu Dhabi', short: 'AUH', cls: 'region-auh' },
+  DX: { label: 'Dubai',     short: 'DXB', cls: 'region-dxb' },
+  SH: { label: 'Sharjah',   short: 'SHJ', cls: 'region-shj' },
+  RA: { label: 'RAK',       short: 'RAK', cls: 'region-rak' },
+  EC: { label: 'East Coast',short: 'EC',  cls: 'region-ec'  }
+};
+
+function regionFromEid(eid) {
+  const prefix = eid.slice(0, 2).toUpperCase();
+  return REGION_META[prefix] || { label: 'Unknown', short: '—', cls: '' };
+}
+
+function parseBlock(text, fallbackRegionKey) {
+  const lines = text.split(/\r?\n/);
+  for (let raw of lines) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^EID\b/i.test(line)) continue;
+    let parts;
+    if (line.includes('\t')) parts = line.split('\t').map(s => s.trim());
+    else parts = line.split(',').map(s => s.trim());
+    if (parts.length < 2) continue;
+    const eid = parts[0].toUpperCase();
+    const buildingName = parts[1];
+    if (!eid || !buildingName) continue;
+    const region = regionFromEid(eid);
+    FNE_MAP.set(eid, { buildingName, community: region.label, region });
+  }
+}
+
+parseBlock(DATA_ABU_DHABI, 'AU');
+parseBlock(DATA_DUBAI, 'DX');
+parseBlock(DATA_SHARJAH, 'SH');
+parseBlock(DATA_RAK, 'RA');
+parseBlock(DATA_EASTCOAST, 'EC');
+
+console.log('Total FNE records loaded:', FNE_MAP.size);
+
+/* ============================================================
+   AUTHENTICATION — any username + password "1234"
+   ============================================================ */
+let currentUser = null;
+const DEFAULT_PASSWORD = "1234";
+
+const loginView = document.getElementById('loginView');
+const dashboardView = document.getElementById('dashboardView');
+const usernameInput = document.getElementById('usernameInput');
+const passwordInput = document.getElementById('passwordInput');
+const loginBtn = document.getElementById('loginBtn');
+const loginError = document.getElementById('loginError');
+const displayUsername = document.getElementById('displayUsername');
+const logoutBtn = document.getElementById('logoutBtn');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const resultPanel = document.getElementById('resultPanel');
+const suggestionsDropdown = document.getElementById('suggestionsDropdown');
+
+let selectedSuggestionIndex = -1;
+let currentSuggestions = [];
+
+function handleLogin(){
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+  if(!username){ loginError.textContent='Please enter a username.'; return; }
+  if(!password){ loginError.textContent='Please enter a password.'; return; }
+  if(password === DEFAULT_PASSWORD){
+    currentUser = username;
+    loginError.textContent='';
+    displayUsername.textContent = username;
+    loginView.classList.add('hidden');
+    dashboardView.style.display='flex';
+    searchInput.value='';
+    resetResultPanel();
+    setTimeout(()=>searchInput.focus(),120);
+  } else {
+    loginError.textContent='Incorrect password. Default is 1234.';
+  }
+}
+
+function handleLogout(){
+  currentUser=null;
+  dashboardView.style.display='none';
+  loginView.classList.remove('hidden');
+  usernameInput.value=''; passwordInput.value='';
+  loginError.textContent=''; searchInput.value='';
+  hideSuggestions(); resetResultPanel();
+}
+
+function resetResultPanel(){
+  resultPanel.innerHTML = `
+    <div class="result-placeholder">
+      <i class="fas fa-file-magnifying-glass"></i>
+      <span>Enter an EID or building name to search</span>
+    </div>`;
+}
+
+/* ---------- SUGGESTIONS ---------- */
+function getSuggestions(query){
+  if(!query || query.trim().length===0) return [];
+  const q = query.trim().toUpperCase();
+  const results = [];
+  for(const [eid,data] of FNE_MAP.entries()){
+    if(eid.includes(q) || data.buildingName.toUpperCase().includes(q)){
+      results.push({eid, ...data});
+      if(results.length>=25) break;
+    }
+  }
+  return results;
+}
+
+function regionBadgeHtml(region){
+  return `<span class="region-badge ${region.cls}"><i class="fas fa-location-dot"></i> ${region.label}</span>`;
+}
+
+function renderSuggestions(query){
+  currentSuggestions = getSuggestions(query);
+  selectedSuggestionIndex = -1;
+  if(currentSuggestions.length===0){
+    suggestionsDropdown.innerHTML = `<div class="suggestion-empty"><i class="fas fa-inbox"></i> No results for "${query}"</div>`;
+    suggestionsDropdown.classList.add('active');
+    return;
+  }
+  suggestionsDropdown.innerHTML = currentSuggestions.map((item,idx)=>`
+    <div class="suggestion-item" data-index="${idx}">
+      <span class="sug-eid"><i class="fas fa-barcode" style="margin-right:6px;opacity:.6;"></i>${item.eid}</span>
+      <span class="sug-building">${item.buildingName}</span>
+      <span class="sug-community">${item.region.short}</span>
+    </div>`).join('');
+  suggestionsDropdown.classList.add('active');
+  document.querySelectorAll('.suggestion-item').forEach(el=>{
+    el.addEventListener('click',()=>{
+      const idx = parseInt(el.dataset.index,10);
+      const item = currentSuggestions[idx];
+      searchInput.value = item.eid;
+      hideSuggestions();
+      performSearch();
+    });
+  });
+}
+
+function hideSuggestions(){
+  suggestionsDropdown.classList.remove('active');
+  selectedSuggestionIndex = -1;
+}
+
+function highlightSuggestion(index){
+  const items = document.querySelectorAll('.suggestion-item');
+  items.forEach((el,i)=>el.classList.toggle('selected',i===index));
+  if(items[index]) items[index].scrollIntoView({block:'nearest'});
+}
+
+searchInput.addEventListener('keydown',(e)=>{
+  if(!suggestionsDropdown.classList.contains('active')){
+    if(e.key==='Enter') performSearch();
+    return;
+  }
+  if(e.key==='ArrowDown'){
+    e.preventDefault();
+    selectedSuggestionIndex = Math.min(selectedSuggestionIndex+1, currentSuggestions.length-1);
+    highlightSuggestion(selectedSuggestionIndex);
+  } else if(e.key==='ArrowUp'){
+    e.preventDefault();
+    selectedSuggestionIndex = Math.max(selectedSuggestionIndex-1, -1);
+    highlightSuggestion(selectedSuggestionIndex);
+  } else if(e.key==='Enter'){
+    e.preventDefault();
+    if(selectedSuggestionIndex>=0 && currentSuggestions[selectedSuggestionIndex]){
+      const item = currentSuggestions[selectedSuggestionIndex];
+      searchInput.value = item.eid;
+      hideSuggestions();
+      performSearch();
+    } else {
+      hideSuggestions();
+      performSearch();
+    }
+  } else if(e.key==='Escape'){
+    hideSuggestions();
+  }
+});
+
+searchInput.addEventListener('input',(e)=>{
+  const val = e.target.value;
+  if(val.trim().length>0) renderSuggestions(val);
+  else hideSuggestions();
+});
+
+document.addEventListener('click',(e)=>{
+  if(!e.target.closest('.suggestions-container')) hideSuggestions();
+});
+
+/* ---------- SEARCH ---------- */
+function performSearch(){
+  if(!currentUser) return;
+  const query = searchInput.value.trim();
+  if(!query){
+    resultPanel.innerHTML = `
+      <div class="result-fail">
+        <div class="fail-badge"><i class="fas fa-exclamation-triangle"></i> Empty search</div>
+        <div class="fail-message">Please enter an EID or building name</div>
+        <div class="fail-sub">Example: DX008981000 or Al Zeina</div>
+      </div>`;
+    return;
+  }
+
+  const upperQuery = query.toUpperCase();
+  // 1) exact EID
+  if(FNE_MAP.has(upperQuery)){
+    const rec = FNE_MAP.get(upperQuery);
+    showSuccess(upperQuery, rec.buildingName, rec.region);
+    return;
+  }
+  // 2) exact building name
+  for(const [eid,data] of FNE_MAP.entries()){
+    if(data.buildingName.toUpperCase()===upperQuery){
+      showSuccess(eid,data.buildingName,data.region);
+      return;
+    }
+  }
+  // 3) partial building name
+  const partials = [];
+  for(const [eid,data] of FNE_MAP.entries()){
+    if(data.buildingName.toUpperCase().includes(upperQuery)){
+      partials.push({eid,...data});
+    }
+  }
+  if(partials.length===1){
+    showSuccess(partials[0].eid, partials[0].buildingName, partials[0].region);
+    return;
+  }
+  if(partials.length>1){
+    resultPanel.innerHTML = `
+      <div class="result-success">
+        <div class="badge"><i class="fas fa-list-ul"></i> ${partials.length} FNE buildings found</div>
+        <div class="result-list">
+          ${partials.slice(0,20).map(m=>`
+            <div class="suggestion-item">
+              <span class="sug-eid"><i class="fas fa-barcode" style="margin-right:6px;opacity:.6;"></i>${m.eid}</span>
+              <span class="sug-building">${m.buildingName}</span>
+              <span class="sug-community">${m.region.short}</span>
+            </div>`).join('')}
+          ${partials.length>20?`<div style="text-align:center;color:#8a9bb5;font-size:.9rem;padding:10px;">+ ${partials.length-20} more results</div>`:''}
+        </div>
+      </div>`;
+    return;
+  }
+
+  // 4) not found
+  const name = currentUser.charAt(0).toUpperCase() + currentUser.slice(1);
+  resultPanel.innerHTML = `
+    <div class="result-fail">
+      <div class="fail-badge"><i class="fas fa-times-circle"></i> Not found</div>
+      <div class="fail-message">Sorry ${name}, Not FNE Building</div>
+      <div class="fail-sub">No building found matching "${query}"</div>
+    </div>`;
+}
+
+function showSuccess(eid, buildingName, region){
+  resultPanel.innerHTML = `
+    <div class="result-success">
+      <div class="badge"><i class="fas fa-check-circle"></i> FNE building</div>
+      <div class="building-detail">
+        <div class="eid-large">${eid}</div>
+        <div class="building-name">${buildingName}</div>
+        <div class="community">${regionBadgeHtml(region)}</div>
+      </div>
+    </div>`;
+}
+
+/* ---------- EVENTS ---------- */
+loginBtn.addEventListener('click', handleLogin);
+[usernameInput,passwordInput].forEach(inp=>{
+  inp.addEventListener('keypress',(e)=>{ if(e.key==='Enter') handleLogin(); });
+});
+logoutBtn.addEventListener('click', handleLogout);
+searchBtn.addEventListener('click', ()=>{ hideSuggestions(); performSearch(); });
+</script>
+</body>
+</html>
